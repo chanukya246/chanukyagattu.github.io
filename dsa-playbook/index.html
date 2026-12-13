@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA Patterns Playbook</title>
+<meta name="claude:search" content="A study hub for 101 coding-interview algorithm patterns in Java, laid out like a documentation app: a sidebar with views and a stage-by-stage pattern tree, a top bar with Ctrl K search and a light or dark theme, and a dashboard whose hero is a metro-style route map of ten stages. Each pattern sheet has recognition clues, core idea and invariant, pseudocode, a Java template, complexity reasoning, traps and LeetCode problems with three checks: optimal, within 40 minutes, revisited after 7 to 14 days. Other views hold a 200-problem retention plan and a 12-week DSA and system design runway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE study app: calm, dense, ordered; the code is the hero
+   IDEA a docs-style study hub whose dashboard is a metro route map of ten stages
+   PICTURE the route map inside a deep indigo hero; each station ring fills as its patterns are mastered
+   COLOUR cool off-white ground, white panels, indigo accent, ten metro line colours; night #0f1320
+   TYPE Inter for the interface, JetBrains Mono for code
+   LAYOUT fixed sidebar (views + stage tree), sticky top bar (crumbs, Ctrl K search, theme), content to 1240px; sidebar slides in below 980px */
+:root{color-scheme:light dark;--sbw:280px;--bg:light-dark(#f5f6fb,#0f1320);--panel:light-dark(#ffffff,#161c2c);--ink:light-dark(#131a2c,#e6ebf5);--mute:light-dark(#5d6a82,#a3aec4);--rule:light-dark(#e2e6ef,#283248);--code:light-dark(#f4f6fb,#0c111c);--acc:light-dark(#4f46e5,#a69eff);--soft:light-dark(#eeedfd,#23264a);--hero:#1b1f4d;--c1:#e6261f;--c2:#ff6a13;--c3:#ffb400;--c4:#00a05a;--c5:light-dark(#0a5cff,#4d8bff);--c6:#00a3c4;--c7:light-dark(#7a3cc8,#a780ee);--c8:#e85d9a;--c9:light-dark(#8a5a2b,#c08a55);--c10:light-dark(#3d4450,#aab3bf)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{const t=localStorage.getItem("dsa-playbook-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-view="dash">
+
+<style>
+.lede{margin:10px 0 0;color:var(--mute);max-width:66ch}
+.maphint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:var(--acc)}
+.btn.solid{background:var(--acc);color:var(--panel);border-color:var(--acc)}
+.btn.warn{border-color:var(--c1);color:var(--c1)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.linkbtn{border:0;background:none;padding:0;text-decoration:underline;font-weight:600;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--panel);border-color:var(--acc)}
+.toggle{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);font-size:14px;font-weight:600;color:var(--ink)}
+.toggle i{width:30px;height:18px;border-radius:9px;background:var(--rule);position:relative;transition:background .2s}
+.toggle i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--panel);transition:transform .2s}
+.toggle[aria-pressed=true] i{background:var(--acc)}
+.toggle[aria-pressed=true] i::after{transform:translateX(12px)}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;border:3px solid var(--lc);background:var(--panel);position:relative;z-index:1}
+.dot.s1{background:linear-gradient(90deg,var(--lc) 50%,var(--panel) 50%)}
+.dot.s2{background:radial-gradient(circle,var(--lc) 0 30%,var(--panel) 36%)}
+.dot.s3{background:var(--lc)}
+.due{flex:none;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--c3);color:#1a1300}
+</style>
+
+<style>
+.sb{position:fixed;left:0;top:0;bottom:0;width:var(--sbw);background:var(--panel);border-right:1px solid var(--rule);display:flex;flex-direction:column;overflow-y:auto;z-index:40;padding:16px 12px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 14px;text-decoration:none;color:var(--ink)}
+.mark{flex:none;width:40px;height:40px;border-radius:12px;background:var(--hero);display:grid;place-items:center}
+.brand strong{display:block;font-size:17px;letter-spacing:-.02em;line-height:1.2}
+.brand small{display:block;font-size:12px;color:var(--mute)}
+.nlab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 8px 6px;font-size:12px;font-weight:700;color:var(--mute)}
+.nb{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:9px;color:var(--mute);font-weight:600;font-size:14px;text-decoration:none}
+.nb svg{flex:none;width:18px;height:18px}
+.nb:hover,.nb.on{background:var(--soft);color:var(--acc)}
+.sfilt{height:32px;max-width:140px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);font-size:13px;padding:0 4px;color:var(--ink)}
+.tg{margin:0 0 2px}
+.tg>summary{display:flex;align-items:center;gap:9px;min-height:38px;padding:0 8px;border-radius:9px;cursor:pointer;list-style:none;font-size:14px;font-weight:600}
+.tg>summary::-webkit-details-marker{display:none}
+.tg>summary:hover{background:var(--soft)}
+.tn{flex:none;width:22px;height:22px;border-radius:50%;background:var(--lc);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.tg[data-stage="3"] .tn{color:#1a1300}
+.tl{flex:1;line-height:1.25}
+.tc{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tg ul{list-style:none;margin:2px 0 8px;padding:0 0 0 14px;position:relative}
+.tg ul::before{content:"";position:absolute;left:19px;top:8px;bottom:12px;width:3px;border-radius:2px;background:var(--lc)}
+.it{position:relative;display:flex;align-items:center;gap:9px;min-height:34px;padding:4px 8px 4px 0;border-radius:8px;text-decoration:none;font-size:13.5px;line-height:1.3;color:var(--ink)}
+.it:hover{background:var(--soft)}
+.it.on{background:var(--soft);color:var(--acc);font-weight:700}
+.it .lt{flex:1}
+.tempty{font-size:13px;color:var(--mute);padding:6px 8px}
+.sbb{margin-top:auto;padding:14px 8px 4px;border-top:1px solid var(--rule);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.sbb a{color:var(--mute)}
+.scrim{position:fixed;inset:0;background:rgba(10,14,30,.45);z-index:35}
+.main{margin-left:var(--sbw);min-height:100vh}
+.tb{position:sticky;top:0;z-index:30;height:64px;display:flex;align-items:center;gap:12px;padding:0 max(3vw,16px);background:var(--panel);border-bottom:1px solid var(--rule)}
+.crumb2{flex:1;font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb2 b{color:var(--ink);font-weight:700}
+.crumb2 span{margin:0 4px;opacity:.6}
+.tba{display:flex;align-items:center;gap:8px}
+.sbtn{display:flex;align-items:center;gap:10px;min-width:250px;height:40px;padding:0 8px 0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--mute);font-size:14px;font-weight:600}
+.sbtn svg{flex:none;width:17px;height:17px}
+.sbtn span{flex:1;text-align:left}
+kbd{font:600 11px Inter,system-ui,sans-serif;border:1px solid var(--rule);border-radius:5px;padding:2px 6px;color:var(--mute)}
+.lang{height:40px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--rule);border-radius:10px;font-size:13px;font-weight:700}
+.ib{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink)}
+.ib svg{width:19px;height:19px}
+.mob{display:none}
+#dash,#sheet,#plan,#runway{display:none}
+body[data-view=dash] #dash,body[data-view=pattern] #sheet,body[data-view=plan] #plan,body[data-view=runway] #runway{display:block}
+@media(max-width:980px){.sb{transform:translateX(-100%);transition:transform .2s}.sb.open{transform:none;box-shadow:0 20px 60px rgba(0,0,0,.35)}.main{margin-left:0}.mob{display:grid}.lang{display:none}.sbtn{min-width:0}}
+@media(max-width:640px){.sbtn{width:40px;padding:0;justify-content:center}.sbtn span,.sbtn kbd{display:none}.crumb2{font-size:13px}}
+</style>
+<aside class="sb" id="sb" aria-label="Navigation">
+  <a class="brand" href="#dash">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 16 L9 10 L14 15 L21 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3.4" cy="16" r="2.4" fill="#ffb400"/><circle cx="14" cy="15" r="2.4" fill="#e85d9a"/><circle cx="20.6" cy="8" r="2.4" fill="#00a05a"/></svg></span>
+    <span><strong>DSA Patterns Playbook</strong><small>Java · 101 patterns · 10 stages</small></span>
+  </a>
+  <nav aria-label="Views">
+    <a class="nb" href="#dash" data-view="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+    <a class="nb" href="#bs-upper" id="navPat" data-view="pattern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Pattern sheets</a>
+    <a class="nb" href="#plan" data-view="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Next 200 plan</a>
+    <a class="nb" href="#runway" data-view="runway"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>12-week runway</a>
+  </nav>
+  <div class="nlab"><label for="sfilt">Patterns by stage</label>
+    <select id="sfilt" class="sfilt" aria-label="Filter patterns by status">
+      <option value="all">All</option><option value="0">Not started</option><option value="1">Learning</option><option value="2">Reviewing</option><option value="3">Mastered</option><option value="due">Due today</option>
+    </select>
+  </div>
+  <div id="tree"></div>
+  <div class="sbb"><a href="https://chanukyagattu.github.io/portfolio/">Portfolio</a><a href="https://github.com/chanukyagattu">GitHub</a></div>
+</aside>
+<div class="scrim" id="scrim" data-act="sbclose" hidden></div>
+
+<div class="main">
+<header class="tb">
+  <button type="button" class="ib mob" data-act="sbopen" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="crumb2" id="crumb"><b>Dashboard</b></div>
+  <div class="tba">
+    <button type="button" class="sbtn" data-act="search" aria-label="Search patterns and problems"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search patterns, problems</span><kbd>Ctrl K</kbd></button>
+    <span class="lang" title="Templates are written in Java">Java 21</span>
+    <button type="button" class="ib" data-act="theme" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<style>
+.dwrap{max-width:1240px;margin:0 auto;padding:24px max(3vw,16px) 64px}
+.hero{background:var(--hero);color:#fff;border-radius:20px;padding:28px clamp(18px,3vw,36px) 16px;--mline:#ffffff;--mtrack:rgba(255,255,255,.2);--mfill:var(--hero);--mtext:#fff;--mlab:#ffffff;--mct:#aeb5dc;--c5:#4d8bff;--c7:#a780ee;--c9:#c08a55;--c10:#aab3bf}
+.hk{font-size:13px;font-weight:700;color:#bdb8ff;margin:0 0 10px}
+.hero h1{font-size:clamp(32px,4vw,46px);color:#fff}
+.hl{color:#cdd2ea;max-width:70ch;margin:12px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero .btn.pri{background:#fff;color:#2b257d;border-color:#fff}
+.hero .btn.sec{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.3)}
+.hero .btn.sec:hover{border-color:#fff}
+.fig{position:relative;height:180px;margin-top:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:13px Inter,system-ui,sans-serif;fill:var(--mlab)}
+.fig .lb{font-weight:700}
+.fig .ct{fill:var(--mct);font-weight:500}
+.fig .num{font-weight:800;font-size:13px}
+.fig .st{cursor:pointer;outline:none}
+.fig .st:focus-visible .halo{stroke:#fff;stroke-width:3}
+.fig .arc{animation:arc .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes arc{from{stroke-dashoffset:var(--from)}}
+.hhint{font-size:13px;color:#aeb5dc;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
+.stat span{font-size:13px;color:var(--mute)}
+.stat b{display:block;font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px;white-space:nowrap}
+.stat b small{font-size:.5em;color:var(--mute);font-weight:700}
+.stat .mb{height:6px;border-radius:6px;background:var(--rule);overflow:hidden;margin-top:10px}
+.stat .mb i{display:block;height:100%;background:var(--lc);border-radius:6px;transition:width .5s}
+.sh{margin:30px 0 12px}
+.sh h2{font-size:24px}
+.sh p{color:var(--mute);margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--lc)}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.stag{font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--lc) 18%,var(--panel));color:var(--ink)}
+.card h3{font-size:17px}
+.card .bar{height:6px;border-radius:6px;background:var(--rule);overflow:hidden}
+.card .bar i{display:block;height:100%;background:var(--lc)}
+.card p{margin:0;font-size:13px;color:var(--mute)}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.panel h3{font-size:17px;margin:0 0 6px}
+.dpan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.dl{list-style:none;margin:0;padding:0}
+.dl li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-top:1px solid var(--rule);font-size:14px}
+.dl li:first-child{border-top:0}
+.dl li span{color:var(--mute);font-size:13px;white-space:nowrap}
+.dl li.none{color:var(--mute);display:block}
+.backup{margin-top:14px}
+.backup summary{cursor:pointer;font-weight:700;min-height:32px}
+.backup textarea{width:100%;height:110px;margin:8px 0;border:1px solid var(--rule);border-radius:8px;padding:8px;font:13px/1.4 "JetBrains Mono",monospace;background:var(--code);color:var(--ink)}
+#sheet{width:min(1180px,calc(100% - 32px));margin:20px auto 48px;background:var(--panel);border:1px solid var(--rule);border-radius:16px}
+#sheet .ctrl,#sheet .callout:not(.note){background:var(--bg)}
+.wk{background:var(--panel)!important}
+.lane{background:var(--bg)!important}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dpan{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="dash" aria-label="Dashboard">
+ <div class="dwrap">
+  <div class="hero">
+    <p class="hk">Java · 101 patterns · 10 stages · 406 practice problems</p>
+    <h1>DSA Patterns Playbook</h1>
+    <p class="hl">Recognition clues, pseudocode, compile-checked Java templates, complexity reasoning and LeetCode practice for every pattern, plus a 200-problem retention plan and a 12-week dual-track runway. Progress is saved in this browser.</p>
+    <div class="acts"><a class="btn pri" id="contBtn" href="#bs-upper">Continue</a><a class="btn sec" href="#plan">Next 200 plan</a><a class="btn sec" href="#runway">12-week runway</a></div>
+    <div class="fig" id="map"><svg role="img" aria-label="Ten stages on one line; each ring shows the share of patterns mastered"></svg></div>
+    <p class="hhint">Each ring fills as that stage’s patterns are mastered. Click a station to open its next pattern.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="sh"><h2>Stages</h2><p>Each card opens the next pattern you haven’t mastered.</p></div>
+  <div class="grid" id="stagecards"></div>
+  <div class="dpan">
+    <div class="panel"><h3>Patterns due for review</h3><ul class="dl" id="duelist"></ul></div>
+    <div class="panel"><h3>Problem revisits open</h3><ul class="dl" id="revlist"></ul></div>
+  </div>
+  <details class="panel backup" id="backup">
+    <summary>Back up or restore progress</summary>
+    <p style="margin:6px 0 0;color:var(--mute)">Progress for every view lives in this browser only. Copy this text somewhere safe, or into another browser, and paste it back to restore.</p>
+    <textarea id="bk" aria-label="Progress backup text" spellcheck="false"></textarea>
+    <div class="btns">
+      <button type="button" class="btn" data-act="bk-copy">Copy backup</button>
+      <button type="button" class="btn" data-act="bk-load">Restore from text</button>
+      <button type="button" class="btn warn" data-act="reset">Reset all progress (every tab)</button>
+    </div>
+    <p id="bkmsg" style="margin:8px 0 0;color:var(--mute);font-size:13px" aria-live="polite"></p>
+  </details>
+ </div>
+</section>
+
+<style>
+.sheet{padding:22px clamp(16px,3.4vw,44px) 56px}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
+.crumb .tag{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.crumb .tag i{width:14px;height:14px;border-radius:50%;background:var(--lc)}
+.pri{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--ink)}
+.navs{display:flex;gap:6px}
+.sheet h2{font-size:clamp(28px,3.4vw,40px);margin:10px 0 6px}
+.gist{font-size:18px;margin:0 0 16px;color:var(--mute)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding:12px;border:1px solid var(--rule);border-radius:12px;background:var(--panel)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{min-height:40px;padding:0 12px;border:0;border-right:1px solid var(--rule);background:none;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg .dot{width:12px;height:12px;border-width:2px}
+.seg button[aria-pressed=true] .dot{border-color:var(--bg)}
+.rev{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.rev small{font-size:13px;color:var(--mute)}
+.sheet section{margin-top:30px}
+.sheet h3{font-size:20px;margin:0 0 10px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.clues{margin:0;padding-left:20px}
+.clues li{margin:4px 0}
+.callout{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule)}
+.callout b{display:block;font-size:13px;margin-bottom:2px}
+.callout.note{background:color-mix(in srgb,var(--c3) 16%,var(--bg));border-color:color-mix(in srgb,var(--c3) 55%,var(--bg))}
+p code,li code,td code,.callout code{font-size:.9em;padding:1px 5px;border-radius:5px;background:var(--code);border:1px solid var(--rule)}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:600px){.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.seg button{border-bottom:1px solid var(--rule)}.seg button:nth-child(2n){border-right:0}.seg button:nth-child(n+3){border-bottom:0}}
+</style>
+<style>
+.fam{width:100%;border-collapse:collapse;font-size:15px}
+.fam th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:6px 10px;border-bottom:1px solid var(--rule)}
+.fam td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.fam td:last-child{font-family:"JetBrains Mono",monospace;font-size:13.5px;min-width:9em}
+.fam tr.on td{background:var(--panel);font-weight:700}
+.fam a{font-weight:600}
+.code{border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--code)}
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--rule);font-size:14px;font-weight:700}
+.copy{min-height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);font-size:13px;font-weight:600}
+.cwrap{position:relative}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6;tab-size:4}
+.code.hid pre{filter:blur(7px);user-select:none;pointer-events:none}
+.reveal{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700}
+.code.hid .reveal{display:block}
+.kw{color:light-dark(#0b4fd6,#7fa8ff);font-weight:600}
+.ty{color:light-dark(#8a3ab9,#c9a2ff)}
+.sg{color:light-dark(#0a7a45,#64d69e)}
+.nm{color:light-dark(#b34700,#ffae6b)}
+.cm{color:var(--mute);font-style:italic}
+.ad{color:light-dark(#9a4a00,#ffc46b);font-weight:600;background:color-mix(in srgb,var(--c3) 18%,transparent)}
+.cx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.cx div{padding:12px 14px;border:1px solid var(--rule);border-radius:12px}
+.cx b{display:block;font:600 clamp(18px,2.2vw,24px)/1.25 "JetBrains Mono",monospace;letter-spacing:-.01em}
+.cx span{font-size:13px;color:var(--mute)}
+.traps{margin:0;padding-left:20px}
+.traps li{margin:6px 0}
+.probs{width:100%;border-collapse:collapse;font-size:15px}
+.probs th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--rule)}
+.probs td{padding:8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.probs td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+.probs td.qcell{min-width:17em}
+.probs input{width:22px;height:22px;accent-color:var(--c4);cursor:pointer}
+.probs tr.done td:nth-child(3) a{text-decoration:line-through;color:var(--mute)}
+.lvl{display:inline-block;min-width:62px;text-align:center;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.lvl.E{background:color-mix(in srgb,var(--c4) 20%,var(--bg));color:light-dark(#006b3c,#5fe0a0)}
+.lvl.M{background:color-mix(in srgb,var(--c3) 28%,var(--bg));color:light-dark(#7a4f00,#ffd27a)}
+.lvl.H{background:color-mix(in srgb,var(--c1) 18%,var(--bg));color:light-dark(#b0150f,#ff8a84)}
+.notes{width:100%;min-height:120px;border:1px solid var(--rule);border-radius:12px;padding:12px;font-size:16px;line-height:1.5;background:var(--bg);resize:vertical}
+.saved{font-size:13px;color:var(--mute);margin-left:8px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}.stack td.wide{grid-column:1/-1;color:var(--mute);font-size:14px}.fam.stack tr{grid-template-columns:minmax(0,1fr)}.probs.stack tr{grid-template-columns:26px auto minmax(0,1fr) auto;align-items:center}.probs td.n{text-align:left}.cx{grid-template-columns:minmax(0,1fr)}}
+</style>
+<article class="sheet" id="sheet" aria-live="polite">
+  <p style="color:var(--mute)">Loading patterns…</p>
+</article>
+
+<style>
+.plan{max-width:1320px;margin:0 auto;padding:26px max(4vw,16px) 64px}
+.plan h2{font-size:clamp(28px,3.4vw,40px)}
+.plan h3{font-size:20px;margin:0 0 12px}
+.plan>section{margin-top:36px}
+.pfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 0}
+.pfig>div{padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--panel)}
+.pfig b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pfig span{font-size:13px;color:var(--mute)}
+.areas{display:grid;gap:12px}
+.ar{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 9.5em;gap:16px;align-items:center}
+.ar .an{font-weight:600;font-size:15px;line-height:1.25}
+.ar.tot{border-top:2px solid var(--ink);padding-top:12px}
+.ar.tot .an{font-weight:800}
+.bar{height:22px;border-radius:6px;background:var(--panel);border:1px solid var(--rule);overflow:hidden;display:flex}
+.bar i{display:block;height:100%;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.bar .b1{background:var(--lc)}
+.bar .b2{background:color-mix(in srgb,var(--lc) 32%,var(--bg))}
+.ar .ac{font-size:15px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.ar .ac small{display:block;color:var(--mute);font-size:13px;white-space:normal}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:12px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;border-top:2px solid var(--ink)}
+.three div{padding:14px 0 4px}
+.three b{display:block;font-size:18px;margin-bottom:4px}
+.three p{margin:0;color:var(--mute)}
+.addf{display:grid;grid-template-columns:8em minmax(0,1.3fr) minmax(0,1.5fr) minmax(0,1fr) auto;gap:10px;align-items:end;padding:14px;border:1px solid var(--rule);border-radius:12px;background:var(--panel)}
+.addf label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+.addf input,.addf select{height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 10px;font-size:16px;background:var(--bg);color:var(--ink);width:100%}
+.addf .btn{height:44px}
+.scroll{overflow-x:auto}
+.log{width:100%;border-collapse:collapse;font-size:15px}
+.log th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--rule)}
+.log td{padding:8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.log td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+.log td.dt{font-size:13px;color:var(--mute);white-space:nowrap}
+.clue{font-size:13px;color:var(--mute);margin-top:2px}
+.clue a{color:var(--mute)}
+.qk{display:flex;flex-wrap:wrap;gap:6px}
+.qc{min-height:34px;padding:0 10px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);font-size:13px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.qc::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;border:2px solid currentColor;opacity:.5}
+.qc[aria-pressed=true]{background:light-dark(#00733f,#13894f);border-color:light-dark(#00733f,#13894f);color:#fff}
+.qc[aria-pressed=true]::before{background:#fff;border-color:#fff;opacity:1}
+.qc.now{border-color:var(--c3);background:color-mix(in srgb,var(--c3) 24%,var(--bg))}
+.qc.late{border-color:var(--c1);color:light-dark(#b0150f,#ff8a84)}
+.rm{min-height:34px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);font-size:13px;font-weight:600;color:var(--mute)}
+.res{width:100%;border-collapse:collapse;font-size:15px}
+.res th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:6px 8px 6px 0;border-bottom:1px solid var(--rule)}
+.res td{padding:9px 8px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.res td:first-child{font-weight:700;white-space:nowrap}
+.split{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:2px 0 8px}
+.split i{display:flex;align-items:center;padding:0 10px;font-style:normal;font-size:13px;font-weight:700;white-space:nowrap}
+@media(max-width:860px){.ar{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.ar .bar{grid-column:1/-1;grid-row:2}.pfig{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:minmax(0,1fr)}.addf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.addf .btn{grid-column:1/-1}}
+@media(max-width:600px){.log.stack tr{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}.log.stack td:nth-child(1){grid-column:1;grid-row:1}.log.stack td:nth-child(2){grid-column:2;grid-row:1}.log.stack td:nth-child(5){grid-column:3;grid-row:1}.log.stack td:nth-child(3){grid-column:1/-1;grid-row:2}.log.stack td:nth-child(4){grid-column:1/-1;grid-row:3}.res.stack tr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="plan" id="plan" aria-label="Next 200 problems plan">
+  <h2>Next 200: retention over volume</h2>
+  <p class="lede">The first 200 are done. For the next 200, a problem only counts for much if you solved it optimally, finished it in 35–40 minutes, and solved it again 7–14 days later without looking. The areas below are practice slots: each problem counts once, in one area.</p>
+  <div class="pfig" id="pfig"></div>
+
+  <section aria-labelledby="h-areas">
+    <h3 id="h-areas">Slots by area</h3>
+    <div class="areas" id="areas"></div>
+    <div class="legend"><span><i style="background:var(--ink)"></i>All three checks done</span><span><i style="background:color-mix(in srgb,var(--ink) 30%,var(--bg))"></i>Logged, checks still open</span></div>
+    <p class="maphint">Problems ticked in a pattern sheet count toward that pattern’s area: linked lists under arrays and two pointers, LRU cache under design. Problems logged with a company name go to company-specific.</p>
+  </section>
+
+  <section aria-labelledby="h-three">
+    <h3 id="h-three">Three checks for every problem</h3>
+    <div class="three">
+      <div><b>Optimal</b><p>You derived the optimal approach yourself, with no hints and no solution.</p></div>
+      <div><b>≤ 40 min</b><p>You implemented it and explained the complexity within 35–40 minutes.</p></div>
+      <div><b>Revisit 7–14d</b><p>You solved it again 7–14 days later without looking. The chip turns amber when that window opens and red once it has passed.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-log">
+    <h3 id="h-log">Problem log</h3>
+    <form id="addf" class="addf" novalidate>
+      <label for="an">LeetCode #<input id="an" type="number" inputmode="numeric" min="1" placeholder="e.g. 146"></label>
+      <label for="aname">Name, if not in the sheets<input id="aname" type="text" autocomplete="off" placeholder="Optional"></label>
+      <label for="aarea">Area<select id="aarea"></select></label>
+      <label for="aco">Company<input id="aco" type="text" autocomplete="off" placeholder="Optional, e.g. Amazon"></label>
+      <button type="submit" class="btn solid">Log problem</button>
+    </form>
+    <p id="addmsg" class="maphint" aria-live="polite">Problems you tick in the pattern sheets appear here automatically.</p>
+    <div class="chips" role="group" aria-label="Filter the log" id="pfilters">
+      <button type="button" class="chip" data-act="pf" data-v="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-act="pf" data-v="rev" aria-pressed="false">Revisit open</button>
+      <button type="button" class="chip" data-act="pf" data-v="opt" aria-pressed="false">Not yet optimal</button>
+      <button type="button" class="chip" data-act="pf" data-v="tm" aria-pressed="false">Over 40 min</button>
+      <button type="button" class="chip" data-act="pf" data-v="done" aria-pressed="false">All three done</button>
+    </div>
+    <div class="scroll"><table class="log stack"><thead><tr><th>#</th><th>Problem</th><th>Checks</th><th>Logged</th><th><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Remove</span></th></tr></thead><tbody id="logb"></tbody></table></div>
+  </section>
+
+  <section class="two" aria-label="Resources and time split">
+    <div>
+      <h3>Free company-question lists</h3>
+      <table class="res stack">
+        <thead><tr><th>Resource</th><th>Use it for</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.aviolines.com/companies" target="_blank" rel="noopener">Avio Lines</a></td><td>Company sheets for 400+ companies, sorted by how often each asks a problem, with a last-6-months filter.</td></tr>
+          <tr><td><a href="https://crackedprep.com/company-wise-leetcode-questions" target="_blank" rel="noopener">CrackedPrep</a></td><td>Company lists narrowed to the last 30 days, 3 months or 6 months, re-sorted by frequency in that window.</td></tr>
+          <tr><td><a href="https://asked-five.vercel.app/" target="_blank" rel="noopener">asked.</a></td><td>A searchable company-tag directory built on a public GitHub dataset, plus a small but growing set of interview reports.</td></tr>
+          <tr><td><a href="https://github.com/saitarrun/LeetMap-Pro" target="_blank" rel="noopener">LeetMap Pro</a></td><td>An open-source app with company-wise collections drawn from community repositories.</td></tr>
+          <tr><td><a href="https://jugaldb.github.io/faang-interview-prep/coding/problem-lists/" target="_blank" rel="noopener">FAANG Interview Prep</a></td><td>How much of each company’s recent top 50 NeetCode 150 and 250 already cover, so you know when to switch to company tags.</td></tr>
+        </tbody>
+      </table>
+      <p class="maphint">All of these rest on community-reported data, not verified company question banks.</p>
+    </div>
+    <div>
+      <h3>Where the prep time goes</h3>
+      <div class="split" role="img" aria-label="About 80% coding practice, about 20% mock interviews"><i style="flex:80;background:var(--ink);color:var(--bg)">Coding with the three checks · 80%</i><i style="flex:20;background:var(--c3);color:#1a1300">Mocks · 20%</i></div>
+      <p style="margin:0">Reserve about a fifth of prep time for behavioral and system design mock interviews.</p>
+      <div class="callout"><b>Bottom line</b>LeetCode Premium isn’t needed for this plan. Company frequency comes from the free lists above, and the next gains come from interview execution, not more question access.</div>
+    </div>
+  </section>
+</section>
+
+<style>
+.rw{max-width:1320px;margin:0 auto;padding:26px max(4vw,16px) 64px}
+.rw h2{font-size:clamp(28px,3.4vw,40px)}
+.rw h3{font-size:20px;margin:0 0 12px}
+.rw>section{margin-top:34px}
+.rwhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:end}
+.startc{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+.startc input{height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 10px;font-size:16px;background:var(--bg);color:var(--ink)}
+.pfig .mb{height:5px;border-radius:3px;background:var(--rule);margin-top:10px;overflow:hidden}
+.pfig .mb i{display:block;height:100%;background:var(--lc);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:26px}
+.blk{position:relative;height:54px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);display:flex;align-items:flex-end;justify-content:center;padding:0 0 6px;overflow:visible;font:700 13px Inter,system-ui,sans-serif;color:var(--mute)}
+.blk .fl{position:absolute;left:0;right:0;bottom:0;border-radius:0 0 7px 7px;background:color-mix(in srgb,var(--c4) 28%,var(--bg));transition:height .5s}
+.blk span{position:relative}
+.blk.done{border-color:var(--c4);color:var(--ink)}
+.blk.now{outline:2px solid var(--acc);outline-offset:1px;color:var(--ink)}
+.blk.now::after{content:"Now";position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;padding:0 6px;border-radius:5px;background:var(--acc);color:var(--bg)}
+.howto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px;border-top:2px solid var(--ink);padding-top:14px}
+.howto p{margin:0}
+.loop{font-family:"JetBrains Mono",monospace;font-size:14px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;vertical-align:1px}
+.pill.drill{background:color-mix(in srgb,var(--c3) 30%,var(--bg));color:light-dark(#6b4500,#ffd27a)}
+.pill.pulled{background:color-mix(in srgb,var(--c6) 22%,var(--bg));color:light-dark(#00617a,#7fe0f2)}
+.bl{border:1px solid var(--rule);border-radius:12px;background:var(--panel)}
+.bl>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 16px;cursor:pointer;font-weight:700;font-size:17px}
+.bl>summary small{font-weight:600;font-size:13px;color:var(--mute)}
+.blb{padding:0 16px 16px}
+.bladd{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) auto;gap:10px;margin-bottom:10px}
+.bladd input{height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 10px;font-size:16px;background:var(--bg);color:var(--ink);width:100%}
+.blist{list-style:none;margin:0;padding:0}
+.bli{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.bli .bn{font-weight:600}
+.bli .bnote{font-size:14px;color:var(--mute);margin-top:3px;max-width:90ch}
+.bact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.bact select{height:40px;border:1px solid var(--rule);border-radius:8px;padding:0 6px;font-size:14px;background:var(--bg);color:var(--ink)}
+.phase{display:flex;align-items:center;gap:14px;margin:30px 0 12px;font-weight:800;font-size:16px}
+.phase::after{content:"";flex:1;height:2px;background:var(--rule)}
+.wk{border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;background:var(--bg);scroll-margin-top:80px}
+.wk.now{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.wk>summary{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;list-style:none}
+.wk>summary::-webkit-details-marker{display:none}
+.wid{flex:none;min-width:46px;height:34px;border-radius:8px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.wk.now .wid{background:var(--acc)}
+.wm{flex:1}
+.wt{font-weight:700;font-size:17px;line-height:1.25}
+.wd{font-size:13px;color:var(--mute)}
+.wp{flex:none;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.wp svg{width:30px;height:30px}
+.wp .rg{transition:stroke-dashoffset .5s}
+.chev{flex:none;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .2s;margin-right:4px}
+.wk[open] .chev{transform:rotate(45deg)}
+.wkb{padding:0 16px 16px;border-top:1px solid var(--rule)}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.lane{border:1px solid var(--rule);border-radius:10px;padding:12px 14px;background:var(--panel)}
+.lh{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:4px}
+.ltag{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
+.lane.dsa .ltag{background:color-mix(in srgb,var(--c5) 18%,var(--bg));color:light-dark(#0a47c2,#8fb3ff)}
+.lane.sd .ltag{background:color-mix(in srgb,var(--c8) 20%,var(--bg));color:light-dark(#b0306b,#ff9cc6)}
+.ltopic{font-size:14px;color:var(--mute)}
+.lane ul{list-style:none;margin:6px 0 0;padding:0}
+.lane li{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.lane li:first-child{border-top:0}
+.lane li input{flex:none;width:20px;height:20px;margin:2px 0 0;cursor:pointer;accent-color:var(--c4)}
+.lane li label{flex:1;cursor:pointer}
+.lane li input:checked+label{color:var(--mute);text-decoration:line-through}
+.lane li .rm{min-height:30px}
+.leis{margin-top:12px}
+@media(max-width:860px){.rwhead{grid-template-columns:minmax(0,1fr)}.howto{grid-template-columns:minmax(0,1fr)}.lanes{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:16px}.bladd{grid-template-columns:minmax(0,1fr)}.bli{grid-template-columns:minmax(0,1fr)}.bact{justify-content:flex-start}}
+</style>
+<section class="rw" id="runway" aria-label="12-week dual-track runway">
+  <div class="rwhead">
+    <div>
+      <h2>12-week runway</h2>
+      <p class="lede" id="rwsub">Two lanes, one hour each, every day: DSA and system design, sequenced so both finish before interview season begins.</p>
+    </div>
+    <label class="startc" for="rwstart">Plan starts (a Monday)<input id="rwstart" type="date"></label>
+  </div>
+  <div class="pfig" id="rwfig"></div>
+  <div class="strip" id="rwstrip" role="group" aria-label="Weeks 1 to 12"></div>
+  <p class="maphint" id="rwlift"></p>
+
+  <section aria-labelledby="h-howto">
+    <h3 id="h-howto">How to run each day (2 hours)</h3>
+    <div class="howto">
+      <p><b>Hour 1, DSA.</b> One problem per active day, worked the deep way, not the fast way: <span class="loop">cold attempt → read the editorial for the invariant → re-implement from memory → write the trigger card.</span></p>
+      <p><b>Hour 2, system design.</b> Follow the week’s focus. Always run the full 45-minute framework end to end; the drills and estimation reps are the muscle you’re building.</p>
+      <p><span class="pill drill">Drill</span> marks a <b>from-scratch implementation</b>: code the data structure by hand, no library. These are your depth track.</p>
+      <p><b>At leisure</b> (weekends and gaps): polish one behavioral story a week from your bank, plus light tech reading. Not counted in the 2 hours.</p>
+    </div>
+  </section>
+
+  <section>
+    <details class="bl" open>
+      <summary><span>Backlog: parked resources <small>Worth doing; pull one into a week when you have room</small></span><small id="blcount">0 parked</small></summary>
+      <div class="blb">
+        <form class="bladd" id="bladd" novalidate>
+          <input id="blname" type="text" autocomplete="off" placeholder="What is it? e.g. LC 315 Count of Smaller Numbers" aria-label="Backlog item">
+          <input id="blurl" type="text" autocomplete="off" placeholder="Link (optional)" aria-label="Backlog link">
+          <button type="submit" class="btn solid">Park it</button>
+        </form>
+        <ul class="blist" id="blist"></ul>
+      </div>
+    </details>
+  </section>
+
+  <div id="rwweeks"></div>
+  <div class="btns" style="margin-top:24px">
+    <button type="button" class="btn warn" data-act="rwreset">Reset runway checkmarks</button>
+    <span class="maphint" style="align-self:center">The backlog and pulled-in items stay.</span>
+  </div>
+</section>
+
+</div>
+
+<style>
+.sm{position:fixed;inset:0;z-index:60;background:rgba(10,14,30,.5);display:flex;align-items:flex-start;justify-content:center;padding:10vh 16px 16px}
+.sm[hidden]{display:none}
+.smbox{width:min(660px,100%);background:var(--panel);border:1px solid var(--rule);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+.smbox input{width:100%;height:56px;border:0;border-bottom:1px solid var(--rule);padding:0 18px;font-size:17px;background:var(--panel);color:var(--ink);outline:none}
+.smr{list-style:none;margin:0;padding:6px;max-height:min(60vh,520px);overflow:auto}
+.smr a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:9px;text-decoration:none;color:var(--ink);font-weight:600}
+.smr a.sel,.smr a:hover{background:var(--soft);color:var(--acc)}
+.smr small{color:var(--mute);margin-left:auto;font-size:12px;font-weight:500;text-align:right}
+.smr .none{padding:14px 12px;color:var(--mute)}
+.smh{margin:0;padding:8px 14px;border-top:1px solid var(--rule);font-size:12px;color:var(--mute)}
+</style>
+<div class="sm" id="sm" hidden>
+  <div class="smbox" role="dialog" aria-modal="true" aria-label="Search patterns and problems">
+    <input id="smq" type="search" placeholder="Search patterns, clues or a LeetCode number" autocomplete="off" aria-label="Search">
+    <ul class="smr" id="smr"></ul>
+    <p class="smh">↑ ↓ to move · Enter to open · Esc to close</p>
+  </div>
+</div>
+
+<script src="d1.js"></script>
+<script src="d2.js"></script>
+<script src="d3.js"></script>
+<script src="d4.js"></script>
+<script src="d5.js"></script>
+<script src="d6.js"></script>
+<script src="d7.js"></script>
+<script src="d8.js"></script>
+<script>
+{
+const P = window.P || [];
+const ST = [
+  {n:1,name:"Arrays & hashing",lab:["Arrays &","hashing"]},
+  {n:2,name:"Sliding window & prefix sum",lab:["Windows &","prefix sums"]},
+  {n:3,name:"Binary search",lab:["Binary","search"]},
+  {n:4,name:"Linked lists, stacks & queues",lab:["Lists &","stacks"]},
+  {n:5,name:"Trees & BST",lab:["Trees &","BSTs"]},
+  {n:6,name:"Heaps & intervals",lab:["Heaps &","intervals"]},
+  {n:7,name:"Graphs",lab:["Graphs"]},
+  {n:8,name:"Backtracking",lab:["Back-","tracking"]},
+  {n:9,name:"Dynamic programming",lab:["Dynamic","programming"]},
+  {n:10,name:"Greedy & advanced",lab:["Greedy &","advanced"]}
+];
+const IDX = new Map(P.map((p, i) => [p.id, i]));
+const INTERVALS = [1, 3, 7, 14, 30, 60];
+const STATUS = ["Not started", "Learning", "Reviewing", "Mastered"];
+const KEY = "dsa-pattern-tracker-v1";
+
+const blank = () => ({p:{}, solved:{}, q:{}, x:{}, rw:{}, ui:{sel:"", recall:false, filt:"all", stage:0, pf:"all"}});
+function load() {
+  try {
+    const j = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (j && typeof j === "object" && j.p) return {p:j.p || {}, solved:j.solved || {}, q:j.q || {}, x:j.x || {}, rw:j.rw || {}, ui:Object.assign(blank().ui, j.ui || {})};
+  } catch (e) {}
+  return blank();
+}
+let S = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const rec = id => S.p[id] || (S.p[id] = {st:0, reps:0, due:"", last:"", note:""});
+const stOf = id => (S.p[id] && S.p[id].st) || 0;
+const areaOf = n => { const x = S.x[n]; if (x && x.a && AREA_BY_KEY[x.a]) return x.a; if (x && x.co) return "co"; const pi = PINFO.get(+n); return pi ? pi.area : "adv"; };
+const nameOf = n => (S.x[n] && S.x[n].n) || (PINFO.get(+n) || {}).name || "";
+const isStrong = n => { const q = S.q[n]; return !!(S.solved[n] && q && q.opt && q.tm && q.rv); };
+function revInfo(n) {
+  const q = S.q[n] || {};
+  if (q.rv) return {label:"Revisited", cls:"", title:"Solved again" + (q.rvd ? " " + fmt(q.rvd) : "")};
+  if (!S.solved[n]) return {label:"Revisit 7–14d", cls:"", title:"Solve it again 7–14 days after the first solve"};
+  if (!q.d) return {label:"Revisit now", cls:"now", due:true, title:"No solve date recorded, so revisit whenever you are ready"};
+  const open = shift(q.d, 7), close = shift(q.d, 14), t = today();
+  if (t < open) return {label:"Revisit " + fmtShort(open), cls:"", title:"Window opens " + fmt(open) + " and closes " + fmt(close)};
+  if (t <= close) return {label:"Revisit now", cls:"now", due:true, title:"Window open until " + fmt(close)};
+  return {label:"Revisit overdue", cls:"late", due:true, title:"Window closed " + fmt(close) + "; still worth doing"};
+}
+function qchips(n) {
+  const q = S.q[n] || {}, rv = revInfo(n);
+  const c = (k, label, on, cls, title) => '<button type="button" class="qc' + (cls ? " " + cls : "") + '" data-act="q" data-k="' + k + '" data-n="' + n + '" aria-pressed="' + !!on + '" title="' + esc(title) + '">' + esc(label) + "</button>";
+  return '<div class="qk">' + c("opt", "Optimal", q.opt, "", "Derived the optimal approach without help") + c("tm", "≤ 40 min", q.tm, "", "Implemented and explained within 35–40 minutes") + c("rv", rv.label, q.rv, q.rv ? "" : rv.cls, rv.title) + "</div>";
+}
+function areaCounts() {
+  const c = Object.fromEntries(AREAS.map(a => [a.k, {logged:0, strong:0}]));
+  for (const n of Object.keys(S.solved)) if (S.solved[n]) { const a = c[areaOf(n)]; a.logged++; if (isStrong(n)) a.strong++; }
+  return c;
+}
+const slotsFilled = c => AREAS.reduce((s, a) => s + Math.min(c[a.k].logged, a.t), 0);
+
+const pad = n => String(n).padStart(2, "0");
+const ds = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const today = () => ds(new Date());
+const addDays = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return ds(d); };
+const fmt = s => { if (!s) return ""; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, {weekday:"short", month:"short", day:"numeric"}); };
+const isDue = id => { const r = S.p[id]; return !!(r && r.due && r.due <= today()); };
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const prose = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const slug = n => n.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/[\s-]+/g, "-");
+const shift = (s, n) => { const [y, m, d] = s.split("-").map(Number); return ds(new Date(y, m - 1, d + n, 12)); };
+const fmtShort = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, {month:"short", day:"numeric"}); };
+
+// ----- Next 200 plan: areas are practice slots; each problem counts once -----
+const AREAS = [
+  {k:"arr", n:"Arrays, hashing, two pointers", t:25, col:"var(--c1)", cats:["Hashing","Arrays","Two pointers","Prefix sum","Linked list"]},
+  {k:"swbs", n:"Sliding window, binary search", t:20, col:"var(--c3)", cats:["Sliding window","Binary search"]},
+  {k:"tg", n:"Trees, graphs, BFS/DFS", t:35, col:"var(--c5)", cats:["Binary tree","BST","Graph"]},
+  {k:"hs", n:"Heap, stack, monotonic stack", t:20, col:"var(--c6)", cats:["Heap","Stack","Queue"]},
+  {k:"bt", n:"Backtracking, recursion", t:15, col:"var(--c8)", cats:["Backtracking"]},
+  {k:"dp", n:"Dynamic programming", t:25, col:"var(--c9)", cats:["Dynamic programming"]},
+  {k:"igs", n:"Intervals, greedy, sorting", t:20, col:"var(--c4)", cats:["Intervals","Greedy"]},
+  {k:"adv", n:"Tries, design, advanced", t:10, col:"var(--c7)", cats:["Advanced"]},
+  {k:"co", n:"Company-specific recent questions", t:30, col:"var(--c10)", cats:[]}
+];
+const AREA_BY_KEY = Object.fromEntries(AREAS.map(a => [a.k, a]));
+const AREA_OVERRIDE = {sorting:"igs", lru:"adv"};
+const AREA_OF_CAT = {};
+AREAS.forEach(a => a.cats.forEach(c => { AREA_OF_CAT[c] = a.k; }));
+const PINFO = new Map();
+for (const p of P) for (const l of p.lc) if (!PINFO.has(l[0])) PINFO.set(l[0], {name:l[1], area:AREA_OVERRIDE[p.id] || AREA_OF_CAT[p.c] || "adv", pid:p.id, pn:p.n});
+
+const KW = new Set("abstract boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long new null private protected public return short static super switch this throw throws true false try void while var".split(" "));
+const JRE = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(\d+L?)\b|\b([A-Za-z_]\w*)\b/g;
+function hlJava(src) {
+  let out = "", last = 0, m;
+  JRE.lastIndex = 0;
+  while ((m = JRE.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    const t = m[0];
+    if (m[1]) out += '<span class="' + (/ADAPT/.test(t) ? "ad" : "cm") + '">' + esc(t) + "</span>";
+    else if (m[2]) out += '<span class="sg">' + esc(t) + "</span>";
+    else if (m[3]) out += '<span class="nm">' + t + "</span>";
+    else if (KW.has(t)) out += '<span class="kw">' + t + "</span>";
+    else if (/^[A-Z]/.test(t)) out += '<span class="ty">' + t + "</span>";
+    else out += t;
+    last = JRE.lastIndex;
+  }
+  return out + esc(src.slice(last));
+}
+const PKW = /\b(while|for|if|elif|else|return|in|and|or|not|repeat|times|until|do|from|down|to|loop|break|continue|null|none|true|false)\b/g;
+function hlPseudo(src) {
+  return src.split("\n").map(line => {
+    const i = line.indexOf("//");
+    const code = i < 0 ? line : line.slice(0, i), com = i < 0 ? "" : line.slice(i);
+    return esc(code).replace(PKW, '<span class="kw">$1</span>') + (com ? '<span class="cm">' + esc(com) + "</span>" : "");
+  }).join("\n");
+}
+
+const statsEl = document.getElementById("stats");
+const mapFig = document.getElementById("map");
+const mapSvg = mapFig.querySelector("svg");
+const treeEl = document.getElementById("tree");
+const sheetEl = document.getElementById("sheet");
+const sbEl = document.getElementById("sb"), scrimEl = document.getElementById("scrim"), crumbEl = document.getElementById("crumb");
+const smEl = document.getElementById("sm"), smqEl = document.getElementById("smq"), smrEl = document.getElementById("smr");
+const openStages = new Set();
+const revealed = new Set();
+const lastFrac = {};
+let cur = "";
+
+function renderStats() {
+  let mastered = 0, prog = 0, due = 0;
+  for (const p of P) { const s = stOf(p.id); if (s === 3) mastered++; else if (s > 0) prog++; if (isDue(p.id)) due++; }
+  const filled = slotsFilled(areaCounts());
+  const fig = (v, of, label, col) => '<div class="stat" style="--lc:' + col + '"><span>' + label + "</span><b>" + v + (of ? "<small> / " + of + "</small>" : "") + "</b>" + (of ? '<div class="mb"><i style="width:' + (v / of * 100).toFixed(1) + '%"></i></div>' : "") + "</div>";
+  statsEl.innerHTML = fig(mastered, P.length, "Patterns mastered", "var(--c4)") + fig(prog, 0, "Patterns in progress", "var(--acc)") + fig(due, 0, "Patterns due for review", "var(--c3)") + fig(filled, 200, "Next-200 slots filled", "var(--acc)");
+}
+
+function stageFrac(n) {
+  const items = P.filter(p => p.s === n);
+  const m = items.filter(p => stOf(p.id) === 3).length;
+  return {m, t:items.length, f:items.length ? m / items.length : 0};
+}
+
+function drawMap() {
+  const W = mapFig.clientWidth;
+  if (!W) return;
+  const narrow = W < 560;
+  const r = narrow ? 15 : 17;
+  let pts, H, path;
+  if (!narrow) {
+    const padL = 44, padR = 44, y = 92, step = (W - padL - padR) / 9;
+    pts = ST.map((s, i) => ({x:padL + i * step, y, up:i % 2 === 0}));
+    H = 184;
+    path = "M" + pts[0].x + " " + y + " H" + pts[9].x;
+  } else {
+    const padL = 30, padR = 58, y1 = 74, y2 = 214, step = (W - padL - padR) / 4;
+    pts = ST.map((s, i) => i < 5 ? {x:padL + i * step, y:y1, up:i % 2 === 0} : {x:padL + (9 - i) * step, y:y2, up:(i - 5) % 2 === 1});
+    H = 292;
+    const xr = pts[4].x + 12;
+    path = "M" + pts[0].x + " " + y1 + " H" + xr + " C" + (xr + 34) + " " + y1 + " " + (xr + 34) + " " + y2 + " " + xr + " " + y2 + " H" + pts[9].x;
+  }
+  mapFig.style.height = H + "px";
+  const C = 2 * Math.PI * r;
+  let g = '<path d="' + path + '" fill="none" stroke="var(--mline)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
+  ST.forEach((s, i) => {
+    const {x, y, up} = pts[i];
+    const {m, t, f} = stageFrac(s.n);
+    const full = t > 0 && m === t;
+    const sel = false;
+    const from = C * (1 - (lastFrac[s.n] ?? 0));
+    lastFrac[s.n] = f;
+    const lines = s.lab.concat([m + " of " + t]);
+    let txt = "";
+    lines.forEach((ln, k) => {
+      const yy = up ? y - r - 14 - (lines.length - 1 - k) * 16 : y + r + 22 + k * 16;
+      txt += '<text x="' + x + '" y="' + yy + '" text-anchor="middle" class="' + (k === lines.length - 1 ? "ct" : "lb") + '">' + esc(ln) + "</text>";
+    });
+    g += '<g class="st" data-stage="' + s.n + '" tabindex="0" role="link" aria-label="Stage ' + s.n + ", " + esc(s.name) + ", " + m + " of " + t + ' mastered. Open its next pattern.">' +
+      '<circle class="halo" cx="' + x + '" cy="' + y + '" r="' + (r + 8) + '" fill="none" stroke="' + (sel ? "var(--ink)" : "transparent") + '" stroke-width="2.5"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (full ? "var(--c" + s.n + ")" : "var(--mfill)") + '" stroke="var(--mtrack)" stroke-width="6"/>' +
+      '<circle class="arc" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="var(--c' + s.n + ')" stroke-width="6" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + (C * (1 - f)).toFixed(2) + '" style="--from:' + from.toFixed(2) + '" transform="rotate(-90 ' + x + " " + y + ')"/>' +
+      '<text class="num" x="' + x + '" y="' + (y + 4.5) + '" text-anchor="middle" style="fill:' + (full ? "#fff" : "var(--mtext)") + '">' + s.n + "</text>" + txt + "</g>";
+  });
+  mapSvg.innerHTML = g;
+}
+const mapObs = new ResizeObserver(() => drawMap());
+mapObs.observe(mapFig);
+
+function visible(p) {
+  const f = S.ui.filt || "all", st = stOf(p.id);
+  if (f === "due") return isDue(p.id);
+  if (/^[0-3]$/.test(f)) return st === +f;
+  return true;
+}
+
+function renderTree() {
+  const f = S.ui.filt || "all";
+  document.getElementById("sfilt").value = f;
+  let h = "";
+  for (const s of ST) {
+    const all = P.filter(p => p.s === s.n), items = all.filter(visible);
+    if (!items.length) continue;
+    const m = all.filter(p => stOf(p.id) === 3).length;
+    const open = f !== "all" || openStages.has(s.n);
+    h += '<details class="tg" data-stage="' + s.n + '" style="--lc:var(--c' + s.n + ')"' + (open ? " open" : "") + '><summary><span class="tn">' + s.n + '</span><span class="tl">' + esc(s.name) + '</span><span class="tc">' + m + "/" + all.length + "</span></summary><ul>" +
+      items.map(p => '<li><a href="#' + p.id + '" class="it" data-id="' + p.id + '"><span class="dot s' + stOf(p.id) + '" title="' + STATUS[stOf(p.id)] + '"></span><span class="lt">' + esc(p.n) + "</span>" + (isDue(p.id) ? '<span class="due">Due</span>' : "") + "</a></li>").join("") + "</ul></details>";
+  }
+  treeEl.innerHTML = h || '<p class="tempty">Nothing matches this filter. <button type="button" class="linkbtn" data-act="clear">Show all</button></p>';
+  markTree();
+}
+
+function markTree() {
+  treeEl.querySelectorAll(".it").forEach(a => {
+    const on = view === "pattern" && a.dataset.id === cur;
+    a.classList.toggle("on", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+}
+
+function codeBlock(p, k, title, html) {
+  const hid = S.ui.recall && !revealed.has(p.id + k);
+  return '<div class="code' + (hid ? " hid" : "") + '"><div class="cbar"><span>' + title + '</span><button type="button" class="copy" data-act="copy" data-k="' + k + '">Copy</button></div><div class="cwrap"><pre><code>' + html + '</code></pre><button type="button" class="reveal" data-act="reveal" data-k="' + k + '">Reveal ' + title.toLowerCase() + "</button></div></div>";
+}
+
+function renderDetail() {
+  const i = IDX.get(cur), p = P[i];
+  if (!p) { sheetEl.innerHTML = "<p>Pattern data did not load.</p>"; return; }
+  const r = S.p[p.id] || {st:0, reps:0, due:"", note:""};
+  const st = r.st || 0;
+  const s = ST[p.s - 1];
+  const fam = P.filter(x => x.c === p.c);
+  const prev = P[(i - 1 + P.length) % P.length], next = P[(i + 1) % P.length];
+  const revTxt = r.due
+    ? "Next review " + fmt(r.due) + (r.due <= today() ? " · due now" : "") + " · recalled " + (r.reps || 0) + (r.reps === 1 ? " time" : " times")
+    : "Not scheduled. Write the template from memory, then log the result: 1, 3, 7, 14, 30, 60 days.";
+  let h = '<div class="crumb" style="--lc:var(--c' + p.s + ')"><span class="tag"><i></i>Stage ' + p.s + " · " + esc(s.name) + ' <span class="pri">' + esc(p.pri) + "</span></span>" +
+    '<span class="navs"><button type="button" class="toggle" data-act="recallmode" aria-pressed="' + !!S.ui.recall + '" title="Hide pseudocode and Java until you reveal them"><i></i>Recall mode</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#' + prev.id + '" title="' + esc(prev.n) + '">← Previous</a><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#' + next.id + '" title="' + esc(next.n) + '">Next →</a></span></div>' +
+    "<h2>" + esc(p.n) + '</h2><p class="gist">' + prose(p.g) + "</p>" +
+    '<div class="ctrl" style="--lc:var(--c' + p.s + ')"><div class="seg" role="group" aria-label="Status">' +
+    STATUS.map((label, v) => '<button type="button" data-act="st" data-v="' + v + '" aria-pressed="' + (st === v) + '"><span class="dot s' + v + '"></span>' + label + "</button>").join("") + "</div>" +
+    '<div class="rev"><button type="button" class="btn solid" data-act="recalled">Recalled it</button><button type="button" class="btn" data-act="missed">Missed it</button><small>' + esc(revTxt) + "</small></div></div>";
+
+  h += "<section><h3>" + (fam.length > 1 ? "Family at a glance: " + esc(p.c) : "Pattern at a glance") + '</h3><table class="fam stack"><thead><tr><th>Variation</th><th>Main purpose</th><th>Time</th></tr></thead><tbody>' +
+    fam.map(x => '<tr class="' + (x.id === p.id ? "on" : "") + '"><td><a href="#' + x.id + '">' + esc(x.n) + '</a></td><td class="wide">' + prose(x.g) + "</td><td>" + esc(x.tc) + "</td></tr>").join("") + "</tbody></table></section>";
+
+  h += '<section class="two"><div><h3>When to use it</h3><ul class="clues">' + p.use.map(u => "<li>" + prose(u) + "</li>").join("") + '</ul></div><div><h3>When not to</h3><p style="margin:0">' + prose(p.not) + "</p></div></section>";
+
+  h += "<section><h3>Core idea</h3><p style=\"margin:0;max-width:75ch\">" + prose(p.idea) + '</p><div class="callout"><b>Invariant to keep true</b>' + prose(p.inv) + "</div>" +
+    (p.note ? '<div class="callout note"><b>Naming check</b>' + prose(p.note) + "</div>" : "") + "</section>";
+
+  if (p.dry) h += "<section><h3>Dry run</h3>" + '<div class="code"><div class="cwrap"><pre><code>' + esc(p.dry) + "</code></pre></div></div></section>";
+
+  h += "<section><h3>Pseudocode</h3>" + codeBlock(p, "ps", "Pseudocode", hlPseudo(p.ps)) + "</section>";
+  h += "<section><h3>Java template</h3>" + codeBlock(p, "java", "Java", hlJava(p.java)) +
+    '<p style="margin:8px 0 0;font-size:14px;color:var(--mute)">Highlighted <span class="ad" style="padding:0 4px;border-radius:4px">ADAPT</span> comments mark the lines you change from problem to problem.</p></section>';
+
+  h += '<section><h3>Complexity</h3><div class="cx"><div><b>' + esc(p.tc) + '</b><span>Time</span></div><div><b>' + esc(p.sc) + '</b><span>Auxiliary space</span></div></div><p style="margin:0;max-width:75ch">' + prose(p.why) + "</p></section>";
+
+  h += '<section><h3>Common traps</h3><ul class="traps">' + p.traps.map(t => "<li>" + prose(t) + "</li>").join("") + "</ul></section>";
+
+  const done = p.lc.filter(l => S.solved[l[0]]).length, strongN = p.lc.filter(l => isStrong(l[0])).length;
+  h += "<section><h3>Practice problems <span style=\"font-weight:600;font-size:15px;color:var(--mute)\">" + done + " of " + p.lc.length + " solved · " + strongN + ' with all three checks</span></h3><table class="probs stack"><thead><tr><th>Done</th><th>#</th><th>Problem and clue</th><th>Level</th><th>Checks</th></tr></thead><tbody>' +
+    p.lc.map(l => {
+      const ok = !!S.solved[l[0]], lv = {E:"Easy", M:"Medium", H:"Hard"}[l[2]];
+      return '<tr class="' + (ok ? "done" : "") + '"><td><input type="checkbox" id="lc-' + l[0] + '" data-act="solve" data-n="' + l[0] + '"' + (ok ? " checked" : "") + ' aria-label="Solved ' + l[0] + " " + esc(l[1]) + '"></td><td class="n">' + l[0] + '</td><td><a href="https://leetcode.com/problems/' + slug(l[1]) + '/" target="_blank" rel="noopener">' + esc(l[1]) + '</a><div class="clue">' + prose(l[3]) + '</div></td><td><span class="lvl ' + l[2] + '">' + lv + '</span></td><td class="wide qcell">' + qchips(l[0]) + "</td></tr>";
+    }).join("") + '</tbody></table><p style="margin:8px 0 0;font-size:14px;color:var(--mute)">Ticking a check also marks the problem solved and logs it in the <a href="#plan">Next 200 plan</a>.</p></section>';
+
+  h += '<section><h3><label for="note">Your notes</label><span class="saved" id="saved"></span></h3><textarea class="notes" id="note" placeholder="Your own trigger words, the bug you hit last time, the variant that tripped you up…">' + esc(r.note || "") + "</textarea></section>";
+  sheetEl.innerHTML = h;
+  sheetEl.style.setProperty("--lc", "var(--c" + p.s + ")");
+}
+
+function scrollWithin(el) {                 // scroll the list's own box, never the page
+  let c = el.parentElement;
+  while (c && c !== document.body) {
+    const oy = getComputedStyle(c).overflowY;
+    if ((oy === "auto" || oy === "scroll") && c.scrollHeight > c.clientHeight) break;
+    c = c.parentElement;
+  }
+  if (!c || c === document.body) return;
+  const er = el.getBoundingClientRect(), cr = c.getBoundingClientRect();
+  if (er.top < cr.top || er.bottom > cr.bottom) c.scrollTop += er.top - cr.top - c.clientHeight / 2 + er.height / 2;
+}
+
+function renderDash() {
+  const p = P[IDX.get(cur)];
+  const cb = document.getElementById("contBtn"); cb.href = "#" + p.id; cb.textContent = "Continue: " + p.n;
+  document.getElementById("stagecards").innerHTML = ST.map(s => {
+    const items = P.filter(x => x.s === s.n), fr = stageFrac(s.n), nx = items.find(x => stOf(x.id) < 3);
+    return '<a class="card" href="#' + (nx || items[0]).id + '" style="--lc:var(--c' + s.n + ')"><div class="ctop"><span class="stag">Stage ' + s.n + "</span><span>" + fr.m + " / " + fr.t + " mastered</span></div><h3>" + esc(s.name) + '</h3><div class="bar"><i style="width:' + (fr.f * 100).toFixed(1) + '%"></i></div><p>' + (nx ? "Next: " + esc(nx.n) : "Stage complete") + "</p></a>";
+  }).join("");
+  const due = P.filter(x => isDue(x.id));
+  document.getElementById("duelist").innerHTML = due.length
+    ? due.slice(0, 8).map(x => '<li><a href="#' + x.id + '">' + esc(x.n) + "</a><span>since " + fmtShort(S.p[x.id].due) + "</span></li>").join("") + (due.length > 8 ? "<li><span>" + (due.length - 8) + " more: set the sidebar filter to Due today</span></li>" : "")
+    : '<li class="none">Nothing due. After writing a template from memory, press “Recalled it” to start that pattern’s review schedule.</li>';
+  const open = Object.keys(S.solved).filter(n => S.solved[n] && revInfo(n).due);
+  document.getElementById("revlist").innerHTML = open.length
+    ? open.slice(0, 8).map(n => "<li>" + problemLink(n) + "<span>" + esc(revInfo(n).label) + "</span></li>").join("") + (open.length > 8 ? '<li><a href="#plan">' + (open.length - 8) + " more in the plan</a></li>" : "")
+    : '<li class="none">No revisits open. A problem comes due 7 days after you log it.</li>';
+}
+
+function renderAll() { renderStats(); renderTree(); renderDetail(); drawMap(); renderPlan(); renderDash(); }
+function refreshProgress() { save(); renderStats(); renderTree(); renderDetail(); drawMap(); renderPlan(); renderDash(); }
+
+const pfigEl = document.getElementById("pfig"), areasEl = document.getElementById("areas"), logEl = document.getElementById("logb");
+const anEl = document.getElementById("an"), anameEl = document.getElementById("aname"), aareaEl = document.getElementById("aarea"), acoEl = document.getElementById("aco"), addMsgEl = document.getElementById("addmsg");
+aareaEl.innerHTML = '<option value="">Auto: from its pattern, or company if named</option>' + AREAS.map(a => '<option value="' + a.k + '">' + esc(a.n) + " (" + a.t + ")</option>").join("");
+const problemLink = n => { const nm = nameOf(n); return nm ? '<a href="https://leetcode.com/problems/' + slug(nm) + '/" target="_blank" rel="noopener">' + esc(nm) + "</a>" : '<a href="https://leetcode.com/problemset/?search=' + n + '" target="_blank" rel="noopener">Problem ' + n + "</a>"; };
+
+function renderPlan() {
+  const c = areaCounts(), logged = Object.keys(S.solved).filter(n => S.solved[n]);
+  const strong = logged.filter(isStrong).length, open = logged.filter(n => revInfo(n).due).length, filled = slotsFilled(c);
+  const box = (v, l) => "<div><b>" + v + "</b><span>" + l + "</span></div>";
+  pfigEl.innerHTML = box(filled + '<span style="font-size:.5em;color:var(--mute)"> / 200</span>', "Practice slots filled") + box(logged.length, "Problems logged") + box(strong, "All three checks done") + box(open, "Revisits open now");
+  const row = (name, t, lg, st, col, cls, extra) => {
+    const sw = Math.min(st, t) / t * 100, rw = Math.max(0, Math.min(lg, t) - Math.min(st, t)) / t * 100;
+    return '<div class="ar' + (cls || "") + '" style="--lc:' + col + '"><div class="an">' + esc(name) + '</div><div class="bar" role="img" aria-label="' + esc(name) + ": " + lg + " of " + t + " logged, " + st + ' with all three checks"><i class="b1" style="width:' + sw.toFixed(1) + '%"></i><i class="b2" style="width:' + rw.toFixed(1) + '%"></i></div><div class="ac"><b>' + lg + "</b> / " + t + "<small>" + st + " with all three" + (extra || "") + "</small></div></div>";
+  };
+  areasEl.innerHTML = AREAS.map(a => row(a.n, a.t, c[a.k].logged, c[a.k].strong, a.col, "", c[a.k].logged > a.t ? " · " + (c[a.k].logged - a.t) + " over" : "")).join("") +
+    row("Total", 200, filled, AREAS.reduce((s, a) => s + Math.min(c[a.k].strong, a.t), 0), "var(--ink)", " tot", "");
+  const f = S.ui.pf || "all";
+  document.querySelectorAll('[data-act="pf"]').forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === f)));
+  const rank = n => { const r = revInfo(n); return r.cls === "late" ? 0 : r.cls === "now" ? 1 : 2; };
+  const rows = logged.filter(n => {
+    const q = S.q[n] || {};
+    return f === "rev" ? !!revInfo(n).due : f === "opt" ? !q.opt : f === "tm" ? !q.tm : f === "done" ? isStrong(n) : true;
+  }).sort((a, b) => rank(a) - rank(b) || ((S.q[b] || {}).d || "").localeCompare((S.q[a] || {}).d || "") || a - b);
+  if (!logged.length) { logEl.innerHTML = '<tr><td colspan="5" style="color:var(--mute);padding:14px 0">Nothing logged yet. Tick a problem in any pattern sheet, or log one above.</td></tr>'; return; }
+  if (!rows.length) { logEl.innerHTML = '<tr><td colspan="5" style="color:var(--mute);padding:14px 0">No logged problems match this filter.</td></tr>'; return; }
+  logEl.innerHTML = rows.map(n => {
+    const q = S.q[n] || {}, x = S.x[n] || {}, pi = PINFO.get(+n), a = AREA_BY_KEY[areaOf(n)];
+    const where = esc(a.n) + (x.co ? " · " + esc(x.co) : "") + (pi ? ' · <a href="#' + pi.pid + '">' + esc(pi.pn) + "</a>" : "");
+    return '<tr><td class="n">' + n + "</td><td>" + problemLink(n) + '<div class="clue">' + where + '</div></td><td class="wide">' + qchips(n) + '</td><td class="dt">' + (q.d ? "Logged " + fmtShort(q.d) : "Logged earlier") + '</td><td><button type="button" class="rm" data-act="logrm" data-n="' + n + '" aria-label="Remove ' + n + ' from the log">Remove</button></td></tr>';
+  }).join("");
+}
+
+
+// ----- 12-week runway (dual-track DSA + system design) -----
+const RW_DEFAULT_START = "2026-12-14";
+const RW_PLAN = [
+  {phase:"Phase 1 · Linear structures & search · SD fundamentals"},
+  {theme:"Finish Linked List",
+    dsa:{topic:"Linked List (close it out) + list internals", items:["Reorder List","Remove Nth Node From End","Copy List w/ Random Pointer","Merge K Sorted Lists"], drills:["Singly Linked List — from scratch","LRU Cache internals — from scratch"]},
+    sd:{topic:"Fundamentals reload — kill the latency & estimation gaps", items:["Memorize the latency-numbers ladder to correct order of magnitude","Drill back-of-envelope estimation: name the type (bandwidth vs resource) before solving","Commit the 45-min framework skeleton to memory (requirements → estimates → API → data → HLD → deep-dive → wrap)"]},
+    leisure:"Polish 1 behavioral story: the Kafka payment-pipeline project (idempotency + exactly-once)."},
+  {theme:"Binary Search",
+    dsa:{topic:"Binary search — classic, on-answer, rotated", items:["Binary Search (template mastery)","Koko Eating Bananas (search on answer)","Find Minimum in Rotated Sorted Array","Search in Rotated Sorted Array","Time-Based Key-Value Store"], drills:[]},
+    sd:{topic:"Building blocks I — the request path", items:["Load balancing: L4 vs L7, algorithms, health checks","Caching: cache-aside vs write-through, eviction, Redis patterns you'd actually use","CDN & the read path — where each layer buys you latency"]},
+    leisure:"Behavioral: multi-region DynamoDB architecture story (consistency tradeoffs)."},
+  {theme:"Sliding Window",
+    dsa:{topic:"Sliding window + two-pointer refresh", items:["Best Time to Buy & Sell Stock","Longest Substring Without Repeating Characters","Longest Repeating Character Replacement","Minimum Window Substring","Sliding Window Maximum"], drills:[]},
+    sd:{topic:"Building blocks II — the write path & data", items:["DB replication, leader/follower, read replicas","Sharding & partitioning strategies; hot-key mitigation","Consistency models + CAP/PACELC framed for a payments system"]},
+    leisure:"Behavioral: PCF → EKS migration (ownership + risk management)."},
+  {phase:"Phase 2 · Trees, heaps, intervals · high-leverage SD problems"},
+  {theme:"Trees I",
+    dsa:{topic:"Tree traversal, BFS/DFS core", items:["Invert Binary Tree","Maximum Depth of Binary Tree","Diameter of Binary Tree","Binary Tree Level Order Traversal","Binary Tree Right Side View"], drills:["Binary Search Tree — insert/search/delete from scratch"]},
+    sd:{topic:"Messaging & streaming — your superpower, made interview-ready", items:["Kafka internals: partitions, offsets, consumer groups, rebalancing","Delivery semantics: at-most / at-least / exactly-once, and how idempotency gets you there","Flink stateful streaming: windows, checkpoints, watermarks"]},
+    leisure:"Behavioral: identity/credential service (privacy-by-design, ISO 18013)."},
+  {theme:"Trees II + Tries",
+    dsa:{topic:"BST properties, LCA, serialize + tries", items:["Validate Binary Search Tree","Kth Smallest Element in a BST","Lowest Common Ancestor","Serialize & Deserialize Binary Tree","Implement Trie (Prefix Tree)","Word Search II"], drills:[]},
+    sd:{topic:"SD Problem 1 & 2 (highest leverage for you)", items:["Design a rate limiter — full 45-min framework, timed","Design a distributed message queue — lean on your Kafka mental model"]},
+    leisure:"Draft strong interviewer questions for the messaging/infra archetype."},
+  {theme:"Heaps + Intervals",
+    dsa:{topic:"Priority queues, quickselect, interval merging", items:["Kth Largest Element in a Stream","K Closest Points to Origin","Task Scheduler","Find Median from Data Stream","Merge Intervals","Meeting Rooms II"], drills:["Heap / priority queue — from scratch","Quickselect — from scratch"]},
+    sd:{topic:"SD Problem 3 & 4", items:["Design an idempotent payment processing system — your home turf; go deep","Design a notification / fan-out system"]},
+    leisure:"Behavioral: a time you caught a correctness bug before it shipped."},
+  {phase:"Phase 3 · Graphs & backtracking · mid-tier SD problems"},
+  {theme:"Backtracking",
+    dsa:{topic:"Subsets, combinations, permutations, grid search", items:["Subsets","Combination Sum","Permutations","Word Search","N-Queens"], drills:["Matrix DFS / BFS traversal — from scratch"]},
+    sd:{topic:"SD Problem 5 & 6", items:["Design a distributed key-value store / cache","Design a URL shortener (nail the fundamentals cleanly & fast)"]},
+    leisure:"Behavioral: influencing without authority across teams."},
+  {theme:"Graphs I",
+    dsa:{topic:"Grid + graph traversal, connectivity", items:["Number of Islands","Clone Graph","Pacific Atlantic Water Flow","Rotting Oranges","Course Schedule (cycle detection)"], drills:["Graph adjacency list — from scratch","Union-Find (with path compression) — from scratch"]},
+    sd:{topic:"SD Problem 7 & 8", items:["Design a news feed / timeline (fan-out on read vs write)","Design a chat / messaging system"]},
+    leisure:"Behavioral: handling a production incident under pressure."},
+  {theme:"Advanced Graphs",
+    dsa:{topic:"Topo sort, shortest path, MST", items:["Course Schedule II (topological sort)","Network Delay Time (Dijkstra)","Min Cost to Connect All Points (MST / Prim)","Alien Dictionary","Cheapest Flights Within K Stops"], drills:["Topological sort — from scratch","Dijkstra — from scratch"]},
+    sd:{topic:"SD Problem 9 & 10", items:["Design a web crawler","Design search autocomplete / typeahead"]},
+    leisure:"Behavioral: a disagreement with a senior eng, and how it resolved."},
+  {phase:"Phase 4 · DP, greedy, mop-up · domain SD problems & mocks"},
+  {theme:"1-D DP",
+    dsa:{topic:"Core 1-D dynamic programming patterns", items:["House Robber I & II","Coin Change","Longest Increasing Subsequence","Word Break","Partition Equal Subset Sum"], drills:["0/1 Knapsack — from scratch","Unbounded Knapsack — from scratch"]},
+    sd:{topic:"SD Problem 11 & 12 (map to your resume)", items:["Design a real-time ad-click aggregator (Flink angle)","Design a ride-sharing / matching backend"]},
+    leisure:"Behavioral: mentoring or leveling up a teammate."},
+  {theme:"2-D DP + Greedy",
+    dsa:{topic:"2-D DP grids + greedy classics", items:["Unique Paths","Longest Common Subsequence","Edit Distance","Maximum Subarray (Kadane)","Jump Game","Gas Station"], drills:["Merge Sort — from scratch"]},
+    sd:{topic:"SD Problem 13 & 14 (your differentiators)", items:["Design a multi-region data store (your DynamoDB multi-region experience)","Design a distributed job scheduler (Temporal angle)"]},
+    leisure:"Behavioral: an ambiguous problem you scoped from scratch."},
+  {theme:"Mop-up + weak-area recall",
+    dsa:{topic:"Bit manipulation, math/geometry, and cold-recall on weakest topics", items:["Single Number","Counting Bits","Missing Number","Rotate Image","Spiral Matrix","Cold-recall session: re-derive your 3 shakiest patterns with no notes"], drills:[]},
+    sd:{topic:"SD Problem 15 & 16 + ICT4 differentiators", items:["Design an authentication / identity service (your identity work)","Design a metrics / monitoring pipeline","Review ICT4-level differentiators: tradeoff articulation, failure modes, back-pressure, cost"]},
+    leisure:"Assemble your interviewer-question bank by interviewer type; rehearse the peer-positioning move."}
+];
+const RW_WEEKS = RW_PLAN.filter(b => !b.phase);
+const RW_SEED = [
+  {id:"s0", n:"Ultimate Binary Search Master List — 48 problems", u:"https://leetcode.com/discuss/post/7483322/ultimate-binary-search-master-list-for-a-yes1/", note:"Striver SDE Sheet + Amazon SDE-1 onsites. Amazon-skewed. Treat as a predicate-design drill bank, not a 48-problem queue."},
+  {id:"s1", n:"LC 81 / 154 — Rotated array with duplicates", u:"https://leetcode.com/problems/search-in-rotated-sorted-array-ii/", note:"Real gap in the core plan. Duplicates break monotonicity → O(n) worst case. Classic follow-up."},
+  {id:"s2", n:"LC 278 — First Bad Version", u:"https://leetcode.com/problems/first-bad-version/", note:"The firstTrue template in its purest form. 10-min warm-up."},
+  {id:"s3", n:"LC 34 — First & Last Position", u:"https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/", note:"Derive lower_bound and upper_bound from one template."},
+  {id:"s4", n:"LC 540 — Single Element in a Sorted Array", u:"https://leetcode.com/problems/single-element-in-a-sorted-array/", note:"Parity predicate. Genuinely instructive — the predicate isn't about value."},
+  {id:"s5", n:"LC 1011 — Capacity to Ship Packages in D Days", u:"https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/", note:"Search on answer. Same shape as Koko."},
+  {id:"s6", n:"LC 410 — Split Array Largest Sum", u:"https://leetcode.com/problems/split-array-largest-sum/", note:"Search on answer, hard-labelled. Identical to Aggressive Cows / Allocate Books."},
+  {id:"s7", n:"LC 4 — Median of Two Sorted Arrays", u:"https://leetcode.com/problems/median-of-two-sorted-arrays/", note:"The real outlier: partition search, not search-on-answer. Own it separately."},
+  {id:"p1", n:"Pattern — Data-structure design", u:"https://leetcode.com/problems/lru-cache/", note:"From your cohort sheet. The category the 55-plan under-weights, and your system-design strength makes it easy points (big at Amazon/Google). Order: Min Stack → Implement Queue using Stacks → Design HashMap/HashSet → BST Iterator → Flatten Nested List Iterator → LRU → LFU → Design Twitter → Design Search Autocomplete → Online Election."},
+  {id:"p2", n:"Pattern — Monotonic stack", u:"https://leetcode.com/problems/largest-rectangle-in-histogram/", note:"One model: keep a monotonic stack, pop on violation. Daily Temperatures → Next Greater Element II → Trapping Rain Water → Largest Rectangle in Histogram (the boss — derive it and you own the pattern) → Remove All Adjacent Duplicates."},
+  {id:"p3", n:"Pattern — Stock-trading DP family", u:"https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/", note:"One hold/cash state machine scaled by k. Do in order: I → with Cooldown → III → IV. Learn the template once; III and IV are just k=2 and k=general."},
+  {id:"p4", n:"Pattern — Hard DP (interval & string)", u:"https://leetcode.com/problems/burst-balloons/", note:"The 'do you actually get DP' set. Edit Distance → Regular Expression Matching → Wildcard Matching → Longest Palindromic Substring → Burst Balloons (interval DP) → Super Egg Drop. Signal problems: Burst Balloons + Regex."},
+  {id:"p5", n:"Pattern — Advanced graph (bridges, union-find, MST)", u:"https://leetcode.com/problems/critical-connections-in-a-network/", note:"Senior graph signal beyond BFS/DFS. Critical Connections (Tarjan bridges) → Minimize Malware Spread (union-find) → Optimize Water Distribution (MST w/ virtual source) → Alien Dictionary (topo). Tarjan is the differentiator."},
+  {id:"p6", n:"Company kits + mock cadence (from the sheet)", u:"", note:"Structural, not study: the sheet's paired mock interviews + Amazon/Google/Facebook/Nutanix OA kits. Use as timed 45-min mock fodder in the final buffer and through interview season — not as new learning."},
+  {id:"p7", n:"Pattern — Cyclic sort / index-as-hash", u:"https://leetcode.com/problems/first-missing-positive/", note:"From the Apna-sheet review — the one array technique not already in your set. Use the array's own indices as a hash for O(1) extra space. LC 448 (already in your cohort sheet) is the warm-up; LC 41 First Missing Positive is the FAANG-hard boss; LC 442 Find All Duplicates rounds it out. Note: your plan's 'Missing Number' is the XOR trick — a different tool for a different constraint."},
+  {id:"p8", n:"Pattern — Boyer-Moore majority voting", u:"https://leetcode.com/problems/majority-element/", note:"From the Apna-sheet review. O(1)-space voting; a distinct trick worth ~20 min. LC 169 Majority Element → LC 229 Majority Element II (generalizes to ⌊n/3⌋: at most two candidates survive). Occasionally asked, cheap to bank."},
+  {id:"p9", n:"Pattern — Count via modified merge sort (D&C)", u:"https://leetcode.com/problems/reverse-pairs/", note:"The strongest gap the full Apna sheet surfaced. Merge sort's merge step repurposed to count cross-pairs in O(n log n). Count Inversions (GfG) → Reverse Pairs (LC 493) → Count of Smaller Numbers After Self (LC 315). Your plan already drills merge sort — this is the application interviewers actually test, and it's the only way to beat O(n²) on these."},
+  {id:"p10", n:"Pattern — Tree DP (return-vs-update)", u:"https://leetcode.com/problems/binary-tree-maximum-path-sum/", note:"High-frequency FAANG hard, absent from your plan. The pattern: each node RETURNS one value to its parent but UPDATES a global with another. Binary Tree Maximum Path Sum (LC 124, the boss) → Diameter (you have it — same shape) → Longest Univalue Path (LC 687) → House Robber III (LC 337). Nail 124 and the rest are variations of the same trick."},
+  {id:"p11", n:"Graph algorithms your plan skips", u:"https://leetcode.com/problems/is-graph-bipartite/", note:"Your plan stops at topo/Dijkstra/MST. Bipartite check (LC 785, BFS/DFS 2-coloring) is the one you're genuinely likely to get — do this one. The rest is recognize-and-name senior awareness, rarely codeable in a 45-min loop: Kosaraju/Tarjan SCC, Bellman-Ford (negative edges/cycles), Floyd-Warshall (all-pairs). Know what each is for and when you'd reach for it; don't grind them."}
+];
+function rwInit() {
+  const r = S.rw || (S.rw = {});
+  r.checks = r.checks || {}; r.pulled = r.pulled || {}; r.intro = Array.isArray(r.intro) ? r.intro : [];
+  if (!Array.isArray(r.backlog)) r.backlog = [];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(r.start || "")) r.start = RW_DEFAULT_START;
+  let changed = false;
+  for (const sd of RW_SEED) if (!r.intro.includes(sd.id)) { r.backlog.push({id:sd.id, n:sd.n, u:sd.u, note:sd.note, pulls:[]}); r.intro.push(sd.id); changed = true; }
+  if (changed) save();
+}
+const wkStart = w => shift(S.rw.start, 7 * (w - 1));
+const safeUrl = u => { u = String(u || "").trim(); if (!u) return ""; return /^https?:\/\//i.test(u) ? u : "https://" + u; };
+function rwNow() {
+  const t = today();
+  if (t < S.rw.start) return 1;
+  for (let w = 1; w <= 12; w++) if (t >= wkStart(w) && t < wkStart(w + 1)) return w;
+  return 0;
+}
+function weekItems(w) {
+  const b = RW_WEEKS[w - 1], out = [];
+  b.dsa.items.forEach((t, i) => out.push({t, lane:"dsa", key:"w" + w + "_dsa_" + i}));
+  (b.dsa.drills || []).forEach((t, i) => out.push({t, lane:"dsa", key:"w" + w + "_dsa_" + (100 + i), drill:true}));
+  b.sd.items.forEach((t, i) => out.push({t, lane:"sd", key:"w" + w + "_sd_" + i}));
+  ["dsa", "sd"].forEach(lane => (S.rw.pulled["w" + w + "_" + lane] || []).forEach(it => out.push({t:it.n, u:it.u, lane, key:"c_" + it.id, custom:true, pid:it.id, lk:"w" + w + "_" + lane})));
+  return out;
+}
+const rwOpen = new Set();
+const rwEl = id => document.getElementById(id);
+function renderRunway() {
+  const r = S.rw, nowW = rwNow();
+  rwEl("rwstart").value = r.start;
+  const fy = d => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"}); };
+  rwEl("rwsub").textContent = "Dual-track sprint, " + fy(r.start) + " – " + fy(shift(r.start, 83)) + ". Two lanes, one hour each, every day: DSA and system design, sequenced so both finish before interview season begins.";
+  rwEl("rwstrip").innerHTML = RW_WEEKS.map((b, i) => '<button type="button" class="blk' + (i + 1 === nowW ? " now" : "") + '" data-act="rwgo" data-w="' + (i + 1) + '" title="Week ' + (i + 1) + ": " + esc(b.theme) + '"><i class="fl" style="height:0"></i><span>' + (i + 1) + "</span></button>").join("");
+  const bs = shift(r.start, 84), be = shift(r.start, 86);
+  rwEl("rwlift").textContent = fmtShort(bs) + " – " + fmtShort(be) + " are reserved for timed 45-minute mocks; interview season starts " + fmt(shift(r.start, 87)) + ". Click a week to open it.";
+  let w = 0, h = "";
+  for (const b of RW_PLAN) {
+    if (b.phase) { h += '<div class="phase">' + esc(b.phase) + "</div>"; continue; }
+    w++;
+    const items = weekItems(w), open = rwOpen.has(w) || (w === nowW && !rwOpen.has(-w));
+    const li = it => '<li' + (it.drill ? ' class="drill"' : "") + '><input type="checkbox" id="' + it.key + '" data-act="rwck" data-key="' + it.key + '"' + (r.checks[it.key] ? " checked" : "") + '><label for="' + it.key + '">' + (it.drill ? '<span class="pill drill">Drill</span> ' : "") + (it.custom ? '<span class="pill pulled">Pulled in</span> ' : "") + (it.u ? '<a href="' + esc(safeUrl(it.u)) + '" target="_blank" rel="noopener">' + esc(it.t) + "</a>" : esc(it.t)) + "</label>" + (it.custom ? '<button type="button" class="rm" data-act="unpull" data-lk="' + it.lk + '" data-pid="' + esc(it.pid) + '" aria-label="Remove ' + esc(it.t) + ' from this week">Remove</button>' : "") + "</li>";
+    h += '<details class="wk' + (w === nowW ? " now" : "") + '" id="week-' + w + '" data-w="' + w + '"' + (open ? " open" : "") + '><summary><span class="wid">W' + pad(w) + '</span><span class="wm"><span class="wt">' + esc(b.theme) + '</span><br><span class="wd">' + fmtShort(wkStart(w)) + " – " + fmtShort(shift(wkStart(w), 6)) + (w === nowW ? " · this week" : "") + '</span></span><span class="wp"><span class="wpct">0%</span><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--rule)" stroke-width="3.5"/><circle class="rg" cx="18" cy="18" r="15.5" fill="none" stroke="var(--c4)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4" transform="rotate(-90 18 18)"/></svg></span><span class="chev" aria-hidden="true"></span></summary>' +
+      '<div class="wkb"><div class="lanes"><div class="lane dsa"><div class="lh"><span class="ltag">DSA</span><span class="ltopic">' + esc(b.dsa.topic) + "</span></div><ul>" + items.filter(x => x.lane === "dsa").map(li).join("") + '</ul></div><div class="lane sd"><div class="lh"><span class="ltag">System design</span><span class="ltopic">' + esc(b.sd.topic) + "</span></div><ul>" + items.filter(x => x.lane === "sd").map(li).join("") + '</ul></div></div><div class="callout leis"><b>At leisure</b>' + esc(b.leisure) + "</div></div></details>";
+  }
+  h += '<div class="phase">' + fmtShort(bs) + " – " + fmtShort(be) + " · Final buffer: timed mocks only, then interviews</div>";
+  rwEl("rwweeks").innerHTML = h;
+  renderBacklog();
+  updateRunway();
+}
+function updateRunway() {
+  let dD = 0, dT = 0, sD = 0, sT = 0;
+  const blocks = rwEl("rwstrip").children;
+  for (let w = 1; w <= 12; w++) {
+    const items = weekItems(w);
+    let done = 0;
+    for (const it of items) { const on = !!S.rw.checks[it.key]; if (on) done++; if (it.lane === "dsa") { dT++; if (on) dD++; } else { sT++; if (on) sD++; } }
+    const pc = items.length ? Math.round(done / items.length * 100) : 0;
+    const card = rwEl("week-" + w);
+    if (card) { card.querySelector(".wpct").textContent = pc + "%"; card.querySelector(".rg").style.strokeDashoffset = (97.4 * (1 - pc / 100)).toFixed(1); }
+    const blk = blocks[w - 1];
+    if (blk) { blk.querySelector(".fl").style.height = pc + "%"; blk.classList.toggle("done", pc === 100); blk.setAttribute("aria-label", "Week " + w + ", " + RW_WEEKS[w - 1].theme + ", " + pc + "% done"); }
+  }
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const days = Math.max(0, Math.round((new Date(shift(S.rw.start, 87) + "T12:00:00") - new Date(today() + "T12:00:00")) / 86400000));
+  const card = (v, l, col, bar) => '<div style="--lc:' + col + '"><b>' + v + "</b><span>" + l + "</span>" + (bar == null ? "" : '<div class="mb"><i style="width:' + bar + '%"></i></div>') + "</div>";
+  rwEl("rwfig").innerHTML = card(days + '<span style="font-size:.5em;color:var(--mute)"> days</span>', "To interview season", "var(--acc)", null) +
+    card(pct(dD, dT) + "%", "DSA lane", "var(--c5)", pct(dD, dT)) + card(pct(sD, sT) + "%", "System design lane", "var(--c8)", pct(sD, sT)) + card(pct(dD + sD, dT + sT) + "%", "Overall", "var(--c4)", pct(dD + sD, dT + sT));
+}
+function renderBacklog() {
+  const bl = S.rw.backlog;
+  rwEl("blcount").textContent = bl.length + " parked";
+  const opts = RW_WEEKS.map((b, i) => '<option value="' + (i + 1) + '">W' + pad(i + 1) + "</option>").join("");
+  rwEl("blist").innerHTML = bl.length ? bl.map(it => '<li class="bli"><div><div class="bn">' + (it.u ? '<a href="' + esc(safeUrl(it.u)) + '" target="_blank" rel="noopener">' + esc(it.n) + "</a>" : esc(it.n)) + (it.pulls || []).map(t => ' <span class="pill pulled">→ ' + esc(t) + "</span>").join("") + "</div>" + (it.note ? '<div class="bnote">' + esc(it.note) + "</div>" : "") +
+    '</div><div class="bact"><select class="pw" aria-label="Week to pull into">' + opts + '</select><select class="pl" aria-label="Lane"><option value="dsa">DSA</option><option value="sd">System design</option></select><button type="button" class="btn" data-act="pull" data-id="' + esc(it.id) + '">Pull in</button><button type="button" class="rm" data-act="drop" data-id="' + esc(it.id) + '" aria-label="Remove ' + esc(it.n) + ' from the backlog">Remove</button></div></li>').join("")
+    : '<li class="bli" style="color:var(--mute)">Nothing parked. Add a link above when something is worth doing but not now.</li>';
+}
+document.addEventListener("toggle", e => {
+  const d = e.target;
+  if (!d.classList || !d.classList.contains("wk")) return;
+  const w = +d.dataset.w;
+  if (d.open) { rwOpen.add(w); rwOpen.delete(-w); } else { rwOpen.delete(w); rwOpen.add(-w); }
+}, true);
+rwEl("rwstart").addEventListener("change", e => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) return;
+  S.rw.start = e.target.value; save(); renderRunway();
+});
+rwEl("bladd").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = rwEl("blname").value.trim(), u = rwEl("blurl").value.trim();
+  if (!n) { rwEl("blname").focus(); return; }
+  S.rw.backlog.push({id:"u" + Date.now(), n, u, note:"", pulls:[]});
+  rwEl("blname").value = ""; rwEl("blurl").value = "";
+  save(); renderBacklog();
+});
+
+let view = "dash";
+const CRUMB = {dash:"Dashboard", plan:"Next 200 plan", runway:"12-week runway"};
+function setView(v) {
+  const changed = view !== v;
+  view = v;
+  document.body.dataset.view = v;
+  document.querySelectorAll(".nb[data-view]").forEach(a => { const on = a.dataset.view === v; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (v === "pattern") { const p = P[IDX.get(cur)]; crumbEl.innerHTML = "Patterns<span>›</span>Stage " + p.s + " · " + esc(ST[p.s - 1].name) + "<span>›</span><b>" + esc(p.n) + "</b>"; }
+  else crumbEl.innerHTML = "<b>" + CRUMB[v] + "</b>";
+  if (v === "plan") renderPlan(); else if (v === "runway") renderRunway(); else if (v === "dash") { renderDash(); drawMap(); }
+  markTree();
+  closeSidebar();
+  if (changed) window.scrollTo(0, 0);
+}
+function openSidebar() { sbEl.classList.add("open"); scrimEl.hidden = false; }
+function closeSidebar() { sbEl.classList.remove("open"); scrimEl.hidden = true; }
+
+let smSel = 0;
+function openSearch() { smEl.hidden = false; smqEl.value = ""; renderSearch(); smqEl.focus(); }
+function closeSearch() { smEl.hidden = true; }
+function renderSearch() {
+  const q = smqEl.value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), out = [];
+  if (!q) {
+    out.push(["#" + cur, "Continue: " + P[IDX.get(cur)].n, "Pattern"], ["#dash", "Dashboard", "View"], ["#plan", "Next 200 plan", "View"], ["#runway", "12-week runway", "View"]);
+  } else {
+    const num = /^\d+$/.test(q) ? +q : 0;
+    if (num && PINFO.has(num)) { const pi = PINFO.get(num); out.push(["#" + pi.pid, num + " · " + pi.name, pi.pn]); }
+    const scored = [];
+    for (const p of P) {
+      const name = p.n.toLowerCase(), hay = (p.n + " " + p.g + " " + p.c + " " + p.use.join(" ")).toLowerCase();
+      if (!words.every(w => hay.includes(w))) continue;
+      scored.push([name.includes(q) ? 0 : words.every(w => name.includes(w)) ? 1 : 2, p]);
+    }
+    scored.sort((a, b) => a[0] - b[0]);
+    scored.slice(0, 9).forEach(e => out.push(["#" + e[1].id, e[1].n, "Stage " + e[1].s + " · " + e[1].c]));
+    if (!num) {
+      let k = 0;
+      for (const [n, pi] of PINFO) { if (k >= 5) break; if (words.every(w => pi.name.toLowerCase().includes(w))) { out.push(["#" + pi.pid, n + " · " + pi.name, pi.pn]); k++; } }
+    }
+  }
+  smSel = 0;
+  smrEl.innerHTML = out.length ? out.map((r, i) => '<li><a href="' + r[0] + '"' + (i === 0 ? ' class="sel"' : "") + ">" + esc(r[1]) + "<small>" + esc(r[2]) + "</small></a></li>").join("") : '<li class="none">No patterns or problems match “' + esc(q) + "”.</li>";
+}
+function moveSel(d) {
+  const as = [...smrEl.querySelectorAll("a")];
+  if (!as.length) return;
+  if (as[smSel]) as[smSel].classList.remove("sel");
+  smSel = (smSel + d + as.length) % as.length;
+  as[smSel].classList.add("sel");
+  as[smSel].scrollIntoView({block:"nearest"});
+}
+let lastRemoved = null;
+const addMsg = (t, undo) => { addMsgEl.textContent = t; if (undo) addMsgEl.insertAdjacentHTML("beforeend", ' <button type="button" class="linkbtn" data-act="undo">Undo</button>'); };
+
+document.getElementById("addf").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = parseInt(anEl.value, 10), name = anameEl.value.trim(), area = aareaEl.value, co = acoEl.value.trim();
+  if (!(n > 0)) { addMsg("Enter the LeetCode problem number."); anEl.focus(); return; }
+  if (S.solved[n]) { addMsg(n + " is already in the log. Each problem counts once."); return; }
+  if (!PINFO.has(n) && !area && !co) { addMsg("Problem " + n + " isn’t in the pattern sheets, so pick its area to fill the right slot."); aareaEl.focus(); return; }
+  S.solved[n] = true;
+  S.q[n] = Object.assign(S.q[n] || {}, {d:today()});
+  if (name || area || co) S.x[n] = {n:name, a:area, co:co}; else delete S.x[n];
+  save();
+  anEl.value = ""; anameEl.value = ""; acoEl.value = ""; aareaEl.value = "";
+  renderStats(); renderPlan(); renderDetail();
+  addMsg("Logged " + n + (nameOf(n) ? " · " + nameOf(n) : "") + " under " + AREA_BY_KEY[areaOf(n)].n + ". Revisit window opens " + fmt(shift(today(), 7)) + ".");
+});
+anEl.addEventListener("input", () => {
+  const n = parseInt(anEl.value, 10), pi = PINFO.get(n);
+  if (S.solved[n]) addMsg(n + " is already logged.");
+  else if (pi) addMsg(n + " · " + pi.name + " → " + AREA_BY_KEY[pi.area].n + " (from " + pi.pn + "). Add a company to count it as company-specific.");
+  else if (n > 0) addMsg(n + " isn’t in the pattern sheets: add its name and area.");
+  else addMsg("Problems you tick in the pattern sheets appear here automatically.");
+});
+
+function select(id, fromUser) {
+  if (!IDX.has(id)) return;
+  cur = id;
+  S.ui.sel = id;
+  document.getElementById("navPat").href = "#" + id;
+  save();
+  openStages.add(P[IDX.get(id)].s);
+  renderDetail();
+  renderTree();
+  setView("pattern");
+  if (fromUser) {
+    window.scrollTo(0, 0);
+    const a = treeEl.querySelector('.it[data-id="' + id + '"]');
+    if (a) scrollWithin(a);
+  }
+}
+
+function route(fromUser) {
+  const h = location.hash.slice(1);
+  if (h === "plan" || h === "runway") setView(h);
+  else if (IDX.has(h)) select(h, fromUser);
+  else setView("dash");
+}
+window.addEventListener("hashchange", () => route(true));
+document.addEventListener("toggle", e => {
+  const d = e.target;
+  if (!d.classList || !d.classList.contains("tg") || (S.ui.filt || "all") !== "all") return;
+  const n = +d.dataset.stage;
+  if (d.open) openStages.add(n); else openStages.delete(n);
+}, true);
+
+let resetArmed = null, rwResetArmed = null;
+document.addEventListener("click", e => {
+  if (e.target === smEl) { closeSearch(); return; }
+  if (e.target.closest("#smr a")) closeSearch();
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const act = b.dataset.act;
+  if (act === "search") openSearch();
+  else if (act === "sbopen") openSidebar();
+  else if (act === "sbclose") closeSidebar();
+  else if (act === "theme") {
+    const r = document.documentElement, cur0 = r.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), nt = cur0 === "dark" ? "light" : "dark";
+    r.dataset.theme = nt;
+    try { localStorage.setItem("dsa-playbook-theme", nt); } catch (err) {}
+  }
+  else if (act === "clear") { S.ui.filt = "all"; save(); renderTree(); }
+  else if (act === "recallmode") { S.ui.recall = !S.ui.recall; revealed.clear(); save(); renderDetail(); }
+  else if (act === "st") { rec(cur).st = +b.dataset.v; refreshProgress(); }
+  else if (act === "recalled") {
+    const r = rec(cur);
+    r.reps = (r.reps || 0) + 1; r.last = today(); r.due = addDays(INTERVALS[Math.min(r.reps - 1, INTERVALS.length - 1)]);
+    if (r.st < 2) r.st = 2;
+    refreshProgress();
+  }
+  else if (act === "missed") {
+    const r = rec(cur);
+    r.reps = 0; r.last = today(); r.due = addDays(1);
+    if (r.st === 3) r.st = 2; else if (r.st === 0) r.st = 1;
+    refreshProgress();
+  }
+  else if (act === "reveal") { revealed.add(cur + b.dataset.k); renderDetail(); }
+  else if (act === "q") {
+    const n = b.dataset.n, k = b.dataset.k;
+    const q = S.q[n] || (S.q[n] = {});
+    if (!S.solved[n]) { S.solved[n] = true; if (!q.d) q.d = today(); }
+    q[k] = !q[k];
+    if (k === "rv") q.rvd = q.rv ? today() : "";
+    save(); renderStats(); renderDetail(); renderPlan();
+    const scope = view === "plan" ? document.getElementById("plan") : sheetEl;
+    const again = scope.querySelector('[data-act="q"][data-k="' + k + '"][data-n="' + n + '"]'); if (again) again.focus();
+  }
+  else if (act === "pf") { S.ui.pf = b.dataset.v; save(); renderPlan(); }
+  else if (act === "rwgo") { const d = document.getElementById("week-" + b.dataset.w); if (d) { d.open = true; d.scrollIntoView({block:"start"}); } }
+  else if (act === "pull") {
+    const row = b.closest(".bli"), w = row.querySelector(".pw").value, lane = row.querySelector(".pl").value;
+    const it = S.rw.backlog.find(x => x.id === b.dataset.id); if (!it) return;
+    const lk = "w" + w + "_" + lane;
+    (S.rw.pulled[lk] = S.rw.pulled[lk] || []).push({id:it.id + "_" + Date.now(), n:it.n, u:it.u});
+    const tag = "W" + pad(+w) + " " + (lane === "dsa" ? "DSA" : "SD");
+    it.pulls = it.pulls || []; if (!it.pulls.includes(tag)) it.pulls.push(tag);
+    rwOpen.add(+w); rwOpen.delete(-w);
+    save(); renderRunway();
+    const d = document.getElementById("week-" + w); if (d) d.scrollIntoView({block:"center"});
+  }
+  else if (act === "drop") { S.rw.backlog = S.rw.backlog.filter(x => x.id !== b.dataset.id); save(); renderBacklog(); }
+  else if (act === "unpull") {
+    const lk = b.dataset.lk, pid = b.dataset.pid;
+    S.rw.pulled[lk] = (S.rw.pulled[lk] || []).filter(x => x.id !== pid);
+    delete S.rw.checks["c_" + pid];
+    const src = pid.split("_")[0];
+    if (!Object.values(S.rw.pulled).flat().some(x => x.id.split("_")[0] === src)) { const it = S.rw.backlog.find(x => x.id === src); if (it) it.pulls = []; }
+    save(); renderRunway();
+  }
+  else if (act === "rwreset") {
+    if (rwResetArmed) {
+      clearTimeout(rwResetArmed); rwResetArmed = null; b.textContent = "Reset runway checkmarks";
+      S.rw.checks = {}; save(); renderRunway();
+    } else {
+      b.textContent = "Click again to clear every checkmark";
+      rwResetArmed = setTimeout(() => { rwResetArmed = null; b.textContent = "Reset runway checkmarks"; }, 4000);
+    }
+  }
+  else if (act === "logrm") {
+    const n = b.dataset.n;
+    lastRemoved = {n, q:S.q[n], x:S.x[n]};
+    delete S.solved[n]; delete S.q[n]; delete S.x[n];
+    save(); renderStats(); renderPlan(); renderDetail();
+    addMsg("Removed " + n + " from the log.", true);
+  }
+  else if (act === "undo" && lastRemoved) {
+    const r = lastRemoved; lastRemoved = null;
+    S.solved[r.n] = true; if (r.q) S.q[r.n] = r.q; if (r.x) S.x[r.n] = r.x;
+    save(); renderStats(); renderPlan(); renderDetail();
+    addMsg("Restored " + r.n + ".");
+  }
+  else if (act === "copy") {
+    const p = P[IDX.get(cur)], text = b.dataset.k === "ps" ? p.ps : p.java;
+    const done = msg => { b.textContent = msg; setTimeout(() => { b.textContent = "Copy"; }, 1600); };
+    const fallback = () => { const pre = b.closest(".code").querySelector("pre"); const rg = document.createRange(); rg.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); done("Selected: press Ctrl+C"); };
+    try { navigator.clipboard.writeText(text).then(() => done("Copied"), fallback); } catch (err) { fallback(); }
+  }
+  else if (act === "bk-copy") {
+    const ta = document.getElementById("bk"); ta.value = JSON.stringify(S);
+    try { navigator.clipboard.writeText(ta.value).then(() => bkMsg("Backup copied."), () => { ta.select(); bkMsg("Text selected: press Ctrl+C to copy."); }); } catch (err) { ta.select(); bkMsg("Text selected: press Ctrl+C to copy."); }
+  }
+  else if (act === "bk-load") {
+    try {
+      const j = JSON.parse(document.getElementById("bk").value);
+      if (!j || typeof j !== "object" || !j.p || typeof j.p !== "object") throw new Error("shape");
+      S = {p:j.p, solved:j.solved || {}, q:j.q || {}, x:j.x || {}, rw:j.rw || {}, ui:Object.assign(blank().ui, j.ui || {})};
+      rwInit(); refreshProgress(); renderRunway(); bkMsg("Progress restored.");
+    } catch (err) { bkMsg("That text isn’t a valid backup. Nothing was changed."); }
+  }
+  else if (act === "reset") {
+    if (resetArmed) {
+      clearTimeout(resetArmed); resetArmed = null; b.textContent = "Reset all progress (every tab)";
+      S = blank(); S.ui.sel = cur; revealed.clear(); rwInit(); refreshProgress(); renderRunway(); bkMsg("All progress cleared, on every tab.");
+    } else {
+      b.textContent = "Click again to confirm";
+      resetArmed = setTimeout(() => { resetArmed = null; b.textContent = "Reset all progress (every tab)"; }, 4000);
+    }
+  }
+});
+function bkMsg(t) { document.getElementById("bkmsg").textContent = t; }
+document.getElementById("backup").addEventListener("toggle", e => { if (e.target.open) document.getElementById("bk").value = JSON.stringify(S); });
+
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "sfilt") { S.ui.filt = t.value; save(); renderTree(); return; }
+  if (t.dataset && t.dataset.act === "rwck") { if (t.checked) S.rw.checks[t.dataset.key] = true; else delete S.rw.checks[t.dataset.key]; save(); updateRunway(); return; }
+  if (t.dataset && t.dataset.act === "solve") {
+    const n = t.dataset.n;
+    if (t.checked) { S.solved[n] = true; const q = S.q[n] || (S.q[n] = {}); if (!q.d) q.d = today(); }
+    else delete S.solved[n];
+    save(); renderStats(); renderDetail(); renderPlan();
+    const again = document.getElementById("lc-" + t.dataset.n); if (again) again.focus();
+  }
+});
+
+let noteTimer = null;
+document.addEventListener("input", e => {
+  if (e.target.id === "note") {
+    rec(cur).note = e.target.value;
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => { save(); const s = document.getElementById("saved"); if (s) s.textContent = "Saved"; }, 400);
+  } else if (e.target === smqEl) renderSearch();
+});
+
+const stageNext = n => { const items = P.filter(p => p.s === n); return (items.find(p => stOf(p.id) < 3) || items[0]).id; };
+mapSvg.addEventListener("click", e => { const g = e.target.closest(".st"); if (g) location.hash = stageNext(+g.dataset.stage); });
+mapSvg.addEventListener("keydown", e => {
+  const g = e.target.closest(".st"); if (!g || (e.key !== "Enter" && e.key !== " ")) return;
+  e.preventDefault(); location.hash = stageNext(+g.dataset.stage);
+});
+
+document.addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")) { e.preventDefault(); if (smEl.hidden) openSearch(); else closeSearch(); return; }
+  if (!smEl.hidden) {
+    if (e.key === "Escape") { e.preventDefault(); closeSearch(); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); moveSel(e.key === "ArrowDown" ? 1 : -1); }
+    else if (e.key === "Enter") { const a = smrEl.querySelector("a.sel"); if (a) { e.preventDefault(); closeSearch(); location.hash = a.getAttribute("href").slice(1); } }
+    return;
+  }
+  if (e.key === "Escape" && sbEl.classList.contains("open")) { closeSidebar(); return; }
+  if (e.target.closest("input,textarea,select,[contenteditable]") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "/") { e.preventDefault(); openSearch(); return; }
+  if (view === "pattern" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+    const i = IDX.get(cur), n = P.length;
+    location.hash = P[(i + (e.key === "ArrowRight" ? 1 : n - 1)) % n].id;
+  }
+});
+
+const h0 = location.hash.slice(1);
+cur = IDX.has(h0) ? h0 : (IDX.has(S.ui.sel) ? S.ui.sel : "bs-upper");
+document.getElementById("navPat").href = "#" + cur;
+openStages.add(P[IDX.get(cur)].s);
+rwInit();
+renderAll();
+route(false);
+}
+</script>
+</body>
+</html>
