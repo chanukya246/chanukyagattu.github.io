@@ -144,6 +144,13 @@ Ninety-one pages taking a reader from "what is AI?" to KV-cache economics — ea
 
 [📖 Read the Atlas](https://chanukyagattu.github.io/ai4dummies/) · [🏗 Systems track](https://chanukyagattu.github.io/ai4dummies/docs/systems/the-ai-stack) · [💻 GitHub](https://github.com/chanukyagattu/ai4dummies)
 
+### 🚇 DSA Patterns Playbook — pattern-first interview prep
+**Vanilla JavaScript · HTML/CSS · Java 21 templates verified with javac · localStorage · built with Claude**
+
+A static study hub that organizes coding-interview preparation around 101 reusable patterns instead of individual problems. Each pattern sheet carries the recognition clues, the invariant that makes the algorithm correct, language-agnostic pseudocode, a Java template with the lines that change from problem to problem marked, complexity with the reasoning behind it, the common traps, and LeetCode practice mapped back to the pattern (406 problems in all). Every Java template compiles, and the core methods pass 149 behavioural tests, so the reference holds up under recall pressure. Two planning views sit on top: a 200-problem retention plan that scores each problem on three checks (optimal, within 40 minutes, re-solved 7–14 days later), and a 12-week dual-track runway for DSA and system design. It runs entirely client-side with no server; progress stays in the browser and moves between devices as a copy-and-paste backup.
+
+[▶ Open the playbook](dsa-playbook/) · [💻 Source](https://github.com/chanukyagattu/portfolio/tree/main/dsa-playbook)
+
 ---
 
 ## Certifications
